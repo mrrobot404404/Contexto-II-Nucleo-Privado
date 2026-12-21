@@ -15,6 +15,9 @@ from movil.mesa import Mesa
 
 ROOT = Path(__file__).resolve().parent
 TYPES = {
+    "movil/centro.html": "text/html; charset=utf-8",
+    "movil/centro.js": "text/javascript; charset=utf-8",
+    "movil/centro.css": "text/css; charset=utf-8",
     "movil/inicio.html": "text/html; charset=utf-8",
     "movil/puente.js": "text/javascript; charset=utf-8",
     "movil/movil.js": "text/javascript; charset=utf-8",

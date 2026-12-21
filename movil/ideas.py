@@ -27,7 +27,10 @@ class Ideas:
             self.busy.release()
 
     def _propose(self, b):
-        p = self.desk.call({"op": "state", "p": b["p"]})["project"]
+        with self.desk.lock:
+            p = self.desk.project(b["p"])
+            if not p:
+                raise ValueError("Abre un proyecto válido.")
         hint = txt(b.get("change", ""), 600, True)
         if self.model is None:
             from nucleo import Ollama
@@ -47,6 +50,9 @@ class Ideas:
             raise ValueError("Elige un modelo local que siga disponible en el equipo.")
         fields = {k: p[k] for k in ("title", "idea", "kind", "starts", "ends", "steps")}
         fields["ajuste"] = hint
+        if b.get("acotado") is True:
+            from .centro import packet
+            fields = packet(self.desk,b["p"],hint)
         response = self.model.result(
             {
                 "model": name,

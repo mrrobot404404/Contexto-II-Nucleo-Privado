@@ -1,0 +1,33 @@
+#centro{max-width:900px;padding-bottom:42px;gap:16px}
+#centro .hero h1{max-width:540px;line-height:1.07;font-size:clamp(26px,4.8vw,39px);letter-spacing:-.04em}
+#centro .hero p{margin-bottom:18px}
+#centro .hero .action{max-width:380px}
+#centro .hero.detail :is(p,h1){width:100%;max-width:680px}
+#centro .hero.detail h1{font-size:clamp(24px,4vw,34px)}
+.spaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#centro .space{display:grid;grid-template-columns:48px 1fr 16px;align-items:center;gap:13px;text-align:left;padding:18px 15px;min-height:100px;background:var(--card);border:1px solid var(--edge);border-radius:20px}
+#centro .space:hover{border-color:var(--ac)}
+.space .symbol{display:grid;place-items:center;color:#bda9ff;background:#352764;height:48px;width:48px;border-radius:15px}
+.space:nth-child(2) .symbol{color:#8fe3c4;background:#143d3c}
+.space:nth-child(3) .symbol{color:#9fcdf8;background:#253452}
+.symbol svg{fill:none;stroke:currentColor;stroke-width:1.7;width:25px;height:25px;stroke-linecap:round;stroke-linejoin:round}
+.space small,.space strong{display:block}
+.space strong{font-size:17px;line-height:1.22;letter-spacing:-.018em;margin-top:5px}
+.chev{color:var(--ac);font-size:24px}
+#centro .back{background:none;padding:5px 0;border:0;align-self:flex-start;color:var(--ac);min-height:40px}
+#centro .task{display:flex;gap:12px;padding:12px;text-align:left;justify-content:flex-start;line-height:1.45;font-weight:500;white-space:normal}
+.task span{color:var(--ac);font-size:21px;flex:none}
+.task.done{color:var(--muted);text-decoration:line-through}
+.task.done span{color:var(--ok)}
+#centro .action button{white-space:normal;line-height:1.25;min-height:48px}
+#centro #find button{flex:0 0 auto}
+#centro .memo{padding:12px 0;border-top:1px solid var(--edge)}
+#centro progress{accent-color:var(--purple);width:100%;height:7px}
+#centro .stack:empty{display:none}
+#centro .kicker{color:var(--ac)}
+#centro .hero small{display:block}
+#centro .orbit{position:absolute;right:12%;top:42%;width:100px;height:100px;transform:translateY(-50%);pointer-events:none;z-index:-1}
+.orbit i{display:block;position:absolute;inset:0;border:2px solid #ab8af3;border-radius:50%;transform:rotate(43deg) scaleX(.55)}
+.orbit i:nth-child(2){transform:rotate(-43deg) scaleX(.55);border-color:#9164fe}
+.orbit i:nth-child(3){inset:40%;transform:none;background:#cfbeff;box-shadow:0 0 25px #a27aff}
+@media(max-width:635px){.spaces{grid-template-columns:1fr}#centro .space{min-height:82px;padding:14px;gap:11px}#centro .orbit{right:5%;top:34%;width:70px;height:70px}#centro .hero{padding:18px}#centro .action{flex-wrap:wrap}#centro #find{flex-wrap:nowrap}#centro .hero .action button{font-size:14px;padding:10px}#centro .hero h1{width:73%}#centro .hero p{max-width:76%}}

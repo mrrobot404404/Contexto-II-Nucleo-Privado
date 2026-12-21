@@ -35,7 +35,7 @@ from memoria import (
 from visual import SCRIPTED, note
 
 ROLES = ("planeacion", "ejecucion", "despacho")
-RELEASE = "1.2.6"
+RELEASE = "1.3.0-lab"
 PRIO = {"alta": 0, "normal": 1, "baja": 2}
 LABEL = {
     "planeacion": "planear",
@@ -1165,7 +1165,7 @@ if __name__ == "__main__":
     ap.add_argument("--ollama-url-catalogo", default=os.getenv("NUCLEO_OLLAMA_CATALOGO"))
     ap.add_argument("--catalogo-retencion", default=os.getenv("NUCLEO_CATALOGO_RETENCION","0"))
     ap.add_argument("--puerto-enlace", type=int, choices=[18917,18919,18921], default=18917)
-    ap.add_argument("--inicio", choices=["tablero","inventario"], default="tablero")
+    ap.add_argument("--inicio", choices=["centro","tablero","inventario"], default="centro")
     ap.add_argument("--reusar", action="store_true", help="Abrir una instancia local verificada si ya está activa.")
     ap.add_argument("--compartir", choices=["inventario","ensayo","proyectos"],
                     help="Emitir una clave temporal desde una consola privada.")
@@ -1235,6 +1235,8 @@ if __name__ == "__main__":
         return router(*request)
 
     def path_at_start():
+        if args.inventario and args.inicio == "centro":
+            return "/movil/centro.html"
         return "/movil/inicio.html" if args.inventario and args.inicio == "inventario" else "/"
 
     if args.reusar and args.port:
@@ -1289,7 +1291,7 @@ if __name__ == "__main__":
                 if not args.solo_recepcion:
                     lab.start()
                 url = args.origen_privado or f"http://127.0.0.1:{server.server_port}"
-                if args.inventario and args.inicio == "inventario":
+                if args.inventario and args.inicio in ("inventario","centro"):
                     url += path_at_start()
                 if args.compartir:
                     def emitir():

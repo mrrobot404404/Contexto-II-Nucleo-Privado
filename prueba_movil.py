@@ -311,7 +311,10 @@ def run():
                         see("Compartir este inventario")
                         click("home")
                     if mode == "integrado":
-                        click("lab")
+                        click("centro")
+                        page.locator(".space").first.wait_for()
+                        assert page.locator(".space").filter(has_text="ERP Conde").count()==1
+                        page.goto(page.url.split("/movil/")[0]+"/")
                         page.locator('[data-action="demo"]:visible').first.tap()
                         page.locator(".item .terminada").nth(2).wait_for()
                         page.locator('#nav a[href="#contexto"]').tap()

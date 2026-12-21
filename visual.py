@@ -5,17 +5,6 @@ import hashlib
 import re
 from pathlib import Path
 
-from freefall import __version__
-from freefall.act.executor import Executor
-from freefall.brain import Brain, BrainConfig
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.commands import quote
-from freefall.decide.local import LocalDecider
-from freefall.providers.fake import FakeProvider
-from freefall.safety import SafetyGate
-from freefall.types import DisplayGeometry, Frame
-
 ROOT = Path(__file__).resolve().parent
 REVISION = "67d375713405aab12cea4bc5eadab121d822af71"
 SCRIPTED = "fake:faro"
@@ -83,6 +72,16 @@ def positions(image, model, ollama):
 
 async def simulate(text, model=SCRIPTED, ollama=None):
     value = note(text)
+    from freefall import __version__
+    from freefall.act.executor import Executor
+    from freefall.brain import Brain, BrainConfig
+    from freefall.capture.ring import FrameRing
+    from freefall.clock import SessionClock
+    from freefall.commands import quote
+    from freefall.decide.local import LocalDecider
+    from freefall.providers.fake import FakeProvider
+    from freefall.safety import SafetyGate
+    from freefall.types import DisplayGeometry, Frame
     clock = SessionClock()
     ring = FrameRing()
     frame = Frame(

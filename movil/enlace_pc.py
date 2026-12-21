@@ -295,7 +295,7 @@ class Link:
                 return {}
             permitted = ("state", "read", "save", "undo", "find", "book")
             if self.workspace:
-                permitted += ("create", "step", "plan", "dates", "suggest")
+                permitted += ("create", "step", "plan", "dates", "suggest", "centro","orientar","altaCentro","ficha","evidenciaERP","notaCentro","pasoCentro","contexto")
             if (
                 (not self.workspace and b.get("p") != self.project)
                 or not b.get("p")

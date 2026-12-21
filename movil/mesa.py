@@ -407,8 +407,15 @@ class Mesa:
         return dict(row) if row else None
 
     def call(self, b):
+        if not isinstance(b, dict):
+            raise ValueError("Se esperaba un objeto.")
+
         if "instanceId" in b and b["instanceId"] != self.instance_id:
             raise ValueError("La instancia del inventario cambió. Revisa los registros pendientes.")
+        if b.get("op") in ("centro","orientar","altaCentro","ficha","evidenciaERP","notaCentro","pasoCentro","contexto"):
+            from .centro import serve
+            with self.lock:
+                return serve(self,b)
         if b.get("op") == "find" and b.get("voice") is True:
             from .busqueda_contexto import search
             p = b.get("p", SEED)

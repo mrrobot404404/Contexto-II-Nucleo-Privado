@@ -9,9 +9,12 @@ android {
         applicationId "mx.conde.nucleo.navlab"
         minSdk 28
         targetSdk 36
-        versionCode 9
-        versionName "1.2.6"
+        versionCode 10
+        versionName "1.3.0"
         ndk { abiFilters "arm64-v8a", "x86_64" }
+    }
+    if (project.hasProperty("centroAislado")) {
+        defaultConfig.applicationIdSuffix ".centro"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
@@ -38,11 +41,11 @@ def shared = file("../../")
 tasks.register('copiarNucleo', Sync) {
     into "$buildDir/shared"
     from(shared) {
-        include 'nucleo.py','memoria.py','enlace.py','flujo.py','visual.py','freefall/**/*.py','movil/*.py','movil/familias_catalogo.json'
+        include 'movil/*.py','movil/familias_catalogo.json'
         into 'python'
     }
     from(shared) {
-        include 'index.html','assets/**','movil/*.js','movil/*.html','movil/*.css','movil/familias_catalogo.json','movil/*.txt','movil/*.xlsx','freefall/LICENSE'
+        include 'assets/geist.woff2','assets/orb.js','movil/*.js','movil/*.html','movil/*.css','movil/familias_catalogo.json','movil/*.txt','movil/*.xlsx'
         into 'assets/mesa'
     }
 }

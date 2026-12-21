@@ -31,7 +31,7 @@ import org.json.*;
 
 public final class Principal extends Activity {
   static final String ORIGIN = "https://appassets.androidplatform.net",
-      HOME = ORIGIN + "/movil/inicio.html";
+      HOME = ORIGIN + "/movil/centro.html";
   static final ExecutorService work = Executors.newSingleThreadExecutor();
   static final ExecutorService linkWork = Executors.newSingleThreadExecutor();
   static final ExecutorService ocrWork = Executors.newSingleThreadExecutor();
@@ -184,9 +184,7 @@ public final class Principal extends Activity {
                 new String[] {
                   "movil/referencia.txt",
                   "movil/familias_catalogo.json",
-                  "movil/plantilla.xlsx",
-                  "assets/faro.txt",
-                  "assets/mesa.jpg"
+                  "movil/plantilla.xlsx"
                 }) {
               File f = new File(dir, rel);
               f.getParentFile().mkdirs();
@@ -265,7 +263,7 @@ public final class Principal extends Activity {
           @Override
           public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
             String url = req.getUrl().toString().split("#")[0];
-            return !(url.equals(HOME) || url.equals(ORIGIN + "/index.html"));
+            return !(url.equals(HOME) || url.equals(ORIGIN + "/movil/inicio.html"));
           }
 
           @Override
@@ -340,7 +338,7 @@ public final class Principal extends Activity {
 
   private WebResourceResponse resource(String path) {
     if (!path.matches(
-        "(index\\.html|movil/(inicio\\.html|movil\\.css|puente\\.js|movil\\.js)|assets/(orb\\.js|app\\.js|style\\.css|geist\\.woff2|mesa\\.jpg))"))
+        "(index\\.html|movil/(centro\\.html|centro\\.css|centro\\.js|inicio\\.html|movil\\.css|puente\\.js|movil\\.js)|assets/(orb\\.js|app\\.js|style\\.css|geist\\.woff2|mesa\\.jpg))"))
       return denied();
     String mime =
         path.endsWith("js")
@@ -1073,7 +1071,7 @@ public final class Principal extends Activity {
         "window.atrasNucleo?window.atrasNucleo():false",
         v -> {
           if (!"true".equals(v)) {
-            if (web.getUrl().startsWith(ORIGIN + "/index.html")) web.loadUrl(HOME);
+            if (web.getUrl().startsWith(ORIGIN + "/movil/inicio.html")) web.loadUrl(HOME);
             else moveTaskToBack(true);
           }
         });

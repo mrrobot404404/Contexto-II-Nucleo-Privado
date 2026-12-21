@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#100f17" />
+    <title>Núcleo · Proyectos</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/movil/movil.css" />
+    <link rel="stylesheet" href="/movil/centro.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <button id="logo" data-c="home" aria-label="Inicio de Núcleo">
+          <svg viewBox="0 0 40 40">
+            <g stroke-width="3.4" fill="none" stroke-linecap="round">
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="11"
+                ry="18"
+                stroke="#b4a2ff"
+                transform="rotate(39 20 20)"
+              />
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="11"
+                ry="18"
+                stroke="#8761ff"
+                transform="rotate(-39 20 20)"
+              />
+            </g>
+            <circle cx="20" cy="20" r="3.6" fill="#c6b3ff" /></svg
+          >Núcleo
+        </button>
+        <button data-c="link" id="where" class="muted">Local</button>
+      </div>
+    </header>
+    <main id="centro" class="wrap"><p>Cargando tus proyectos…</p></main>
+    <div id="toast" role="status" hidden></div>
+    <script src="/movil/puente.js"></script><script src="/movil/centro.js"></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "sha": "a2d9f9357fffd0ca46470abab79ae564707f805d",
+    "fecha": "2026-12-12",
+    "resumen": "Publicación sin ejecución automática de flujos",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/a2d9f9357fffd0ca46470abab79ae564707f805d"
+  },
+  {
+    "sha": "6c565f2a6639da66fe709813424d46299178873b",
+    "fecha": "2026-12-12",
+    "resumen": "Evidencia M05 de cuentas por pagar, tesorería y mayor",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/6c565f2a6639da66fe709813424d46299178873b"
+  },
+  {
+    "sha": "a7d56da9a7c57b743409493ca404480d2e47d5d5",
+    "fecha": "2026-12-12",
+    "resumen": "Comprobantes y tesorería en pantalla",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/a7d56da9a7c57b743409493ca404480d2e47d5d5"
+  },
+  {
+    "sha": "11bc7be47c9fd2c14ec737054f136ad417f6d571",
+    "fecha": "2026-12-12",
+    "resumen": "Egresos ligados a pagos y comprobantes",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/11bc7be47c9fd2c14ec737054f136ad417f6d571"
+  },
+  {
+    "sha": "6566e4561c45c751dea7b6eee3be3ec683f6fc39",
+    "fecha": "2026-12-12",
+    "resumen": "Conciliación de tres libros",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/6566e4561c45c751dea7b6eee3be3ec683f6fc39"
+  },
+  {
+    "sha": "078bba17c0a24d7456d79f8c9de32c448f35b185",
+    "fecha": "2026-12-12",
+    "resumen": "Pólizas y pagos a proveedores",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/078bba17c0a24d7456d79f8c9de32c448f35b185"
+  },
+  {
+    "sha": "dfa3b6143867737da5b3cb1237f9132e56100c40",
+    "fecha": "2026-12-12",
+    "resumen": "Acuses de despacho y pagos de clientes",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/dfa3b6143867737da5b3cb1237f9132e56100c40"
+  },
+  {
+    "sha": "1d6e312ac006a89d5369cdd1519204f8a1da0a47",
+    "fecha": "2026-12-10",
+    "resumen": "Márgenes de cotización en PDF",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/1d6e312ac006a89d5369cdd1519204f8a1da0a47"
+  },
+  {
+    "sha": "05106b86ce945ff7e47137ce622a7387e84d744d",
+    "fecha": "2026-12-10",
+    "resumen": "Impresión de 70 partidas",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/05106b86ce945ff7e47137ce622a7387e84d744d"
+  },
+  {
+    "sha": "3307cac4af534485ebc4da84b79265ace4eb0bb9",
+    "fecha": "2026-12-10",
+    "resumen": "Duración de sesión por actividad",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/3307cac4af534485ebc4da84b79265ace4eb0bb9"
+  },
+  {
+    "sha": "c15a058a1bea0dea0425a1866bdc598b4fc27066",
+    "fecha": "2026-12-10",
+    "resumen": "Navegación entre módulos y pedidos",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/c15a058a1bea0dea0425a1866bdc598b4fc27066"
+  },
+  {
+    "sha": "fc11220ad44a1b6dae038229e71792985153b5fd",
+    "fecha": "2026-12-10",
+    "resumen": "Sesión de empleados en PostgreSQL",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/fc11220ad44a1b6dae038229e71792985153b5fd"
+  },
+  {
+    "sha": "ee30b40286cbe1f819f879db776ca0acb909c311",
+    "fecha": "2026-12-10",
+    "resumen": "Sesión compartida entre módulos",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/ee30b40286cbe1f819f879db776ca0acb909c311"
+  },
+  {
+    "sha": "a5b5911c410d8718a5e271f93253a8bd818a6b54",
+    "fecha": "2026-12-10",
+    "resumen": "Regreso sin segundo inicio de sesión",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/a5b5911c410d8718a5e271f93253a8bd818a6b54"
+  },
+  {
+    "sha": "2f6ff366d8d60b5052ee9aa8bbab409604469622",
+    "fecha": "2026-12-10",
+    "resumen": "Marco común en módulos",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/2f6ff366d8d60b5052ee9aa8bbab409604469622"
+  },
+  {
+    "sha": "187e60d7549cc46d2c1d67796712cd1b220daff1",
+    "fecha": "2026-12-10",
+    "resumen": "Organización de las tareas diarias",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/187e60d7549cc46d2c1d67796712cd1b220daff1"
+  },
+  {
+    "sha": "5e054edea72325984d488ab9a877d313769debde",
+    "fecha": "2026-12-10",
+    "resumen": "Caché de recursos versionados",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/5e054edea72325984d488ab9a877d313769debde"
+  },
+  {
+    "sha": "f62fbcb775a07496c184f09be36914fd98b11b46",
+    "fecha": "2026-12-10",
+    "resumen": "Navegación en dos anchos",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/f62fbcb775a07496c184f09be36914fd98b11b46"
+  },
+  {
+    "sha": "d57eddcddf8f527d8b602e0118d460e77a749800",
+    "fecha": "2026-12-10",
+    "resumen": "Protección de datos en caché",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/d57eddcddf8f527d8b602e0118d460e77a749800"
+  },
+  {
+    "sha": "a1dd675e954bfc015993f5814ad588f20d7a3246",
+    "fecha": "2026-12-10",
+    "resumen": "Borradores de cotizaciones",
+    "url": "https://github.com/mrrobot404404/Sistema-Conde-ERP/commit/a1dd675e954bfc015993f5814ad588f20d7a3246"
+  }
+]

@@ -161,7 +161,7 @@ function home() {
  </section>
  <section class="card list">${item("project", "Preparar el inventario", "Fechas, catálogo y plan de conteo", "tools", seed)}
  ${remote ? item("link", "Servidor conectado", "Revisar la sesión o desconectar", "link") : item("link", "Conectar la computadora", "Ver el conteo y generar Excel en la PC", "link")}
- ${!remote && (app || embedded) ? item("lab", "Núcleo y Freefall", "Cola, motores, tareas y contexto", "spark") : ""}</section>`;
+ ${!remote && (app || embedded) ? item("centro", "Todos mis proyectos", "Volver a Núcleo", "spark") : ""}</section>`;
 }
 function projects() {
   return (
@@ -1186,6 +1186,10 @@ document.addEventListener("click", async (ev) => {
       msg("Espera a que termine la captura.");
       return;
     }
+    if (a === "centro") {
+      if (processing || pending || (view==="count" && get(key()+".pending"))) { msg("Termina o recupera la captura antes de salir."); return; }
+      stopVoice(); location.href="/movil/centro.html"; return;
+    }
     if (["home", "projects", "count", "project", "link"].includes(a))
       await go(a, id);
     else if (a === "start") await go("count", id);
@@ -1498,7 +1502,12 @@ setInterval(async () => {
     serverIdeas = info.escritorio || !embedded;
   }
   try {
-    await go(remote && !workspace ? "count" : "home");
+    let target = {};
+    try { target=JSON.parse(sessionStorage.getItem("nucleo.ir")||"{}");sessionStorage.removeItem("nucleo.ir"); } catch {}
+    if(remote && !workspace) await go("count");
+    else if(target.view==="link") await go("link");
+    else if(["count","project"].includes(target.view) && target.id && (target.peer||"")===peer) await go(target.view,target.id);
+    else await go("home");
   } catch (err) {
     if (remote) await go("link");
     throw err;

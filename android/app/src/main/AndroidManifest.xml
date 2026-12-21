@@ -10,7 +10,7 @@
         <package android:name="org.nucleo.phone" />
         <package android:name="com.teamviewer.teamviewer.market.mobile" />
     </queries>
-    <application android:icon="@drawable/logo" android:label="Núcleo" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+    <application android:icon="@drawable/logo" android:label="Núcleo · Proyectos" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
         <activity android:name=".Principal" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|uiMode" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

@@ -1,29 +1,31 @@
-# Núcleo 1.2.6 · Inicio rápido
+# Núcleo 1.3 · Proyectos
 
-Esta es una **copia candidata para auditoría**, no un despliegue en producción ni un inventario respaldado. Empieza con un proyecto de práctica.
+Corte de laboratorio del 21 de diciembre de 2026. Este archivo y EMPEZAR.html describen el nuevo inicio. Los informes 1.2.6 y previos son históricos.
 
-## Antes de actualizar Android
+## Abrir la interfaz
 
-1. **No desinstales la aplicación anterior.** Si ya tienes partidas en el teléfono, usa **Guardar copia de Excel**, guarda el libro fuera de la aplicación y vuelve a abrirlo para comprobar al menos una partida, sus piezas y los movimientos. Conserva también el catálogo vigente. El libro permite revisar el conteo, pero no acredita una restauración completa de proyectos, ajustes o vinculaciones.
-2. Si el inventario vive en la PC, cierra su servicio y copia la carpeta de datos efectiva a otra ubicación; comprueba la copia antes de tocar el original. El archivo ZIP del programa no contiene tus datos.
-3. Instala una actualización únicamente cuando el APK exacto, el identificador de paquete y su firma estén verificados. Este candidato declara `mx.conde.nucleo.navlab`. Si tu instalación es `mx.conde.nucleo` u otro identificador, **no es una actualización en sitio**: puede coexistir y no hereda datos. Si Android no ofrece **Actualizar**, conserva la instalación previa y no borres datos para forzar la instalación.
+En Windows de 64 bits, extrae el ZIP completo y abre ABRIR-NUCLEO.cmd. El paquete incluye el intérprete. En Ubuntu con Python 3.12 usa `sh iniciar-servidor.sh proyectos`. En el navegador de esa PC, abre http://127.0.0.1:18922/movil/centro.html. Cierra una versión anterior del servidor solo después de guardar su trabajo. La carpeta predeterminada es Nucleo-Inventario del usuario. Para ensayar en una carpeta independiente utiliza `ABRIR-NUCLEO.cmd --carpeta-inventario datos-ensayo`. No ejecutes simultáneamente servidores sobre los mismos datos.
 
-## Elegir dónde guardar y contar
+En el teléfono, instala la APK privada y abre **Núcleo · Proyectos**. Esta compilación tiene un identificador independiente, mx.conde.nucleo.navlab.centro, por la diferencia de firmas con la 1.2.6. Conserva las instalaciones anteriores. No se importan datos de otra aplicación. La pantalla completa utiliza WebView. El modo nativo de contingencia sigue orientado al inventario y en él puedes elegir Abrir interfaz completa.
 
-- **Solo en Android:** crea o abre el proyecto local y, para comprobar el flujo, abre **Practicar**. El catálogo local requiere datos de prueba explícitos o un archivo que tú importes; esta copia de auditoría no contiene un catálogo real. El teléfono no necesita un modelo de pago para contar.
-- **Desde Android, con el libro en la PC:** extrae todo el paquete en Windows y abre **ABRIR-INVENTARIO.cmd**. En **Conectar**, elige el proyecto de práctica y **Compartir este inventario**. En Android abre **Conectar la computadora**, escribe la IP privada y el código temporal de la PC y comprueba que el teléfono muestra conexión antes de contar. Los dispositivos deben estar en la misma red privada de Tailscale. Comparte todos los proyectos solo si necesitas ese alcance.
-- Elige el destino **antes** de capturar piezas: los proyectos locales y los de la PC no se mezclan automáticamente. No copies el mismo trabajo a ambos. Si se corta la red, usa **Recuperar folio** sobre el mismo proyecto antes de repetir un envío. No vuelvas a dictar la partida solo porque el acuse se retrasó.
+Para trabajar con los mismos proyectos, conecta teléfono y PC a la red privada de Tailscale antes de iniciar el servidor. En la computadora selecciona **Conectar → Compartir proyectos**. En el teléfono pulsa **Conectar**, introduce la dirección privada y el código de la PC. Toca el logotipo Núcleo para regresar al centro. Comprueba el indicador Servidor. Esta sesión permite ver y editar los proyectos del servidor. Compartir solo un inventario mantiene el acceso limitado al conteo. Los datos locales y los del servidor se mantienen separados. No hay sincronización automática ni servicio instalado en Bala.
 
-## Buscar con IA no cuenta piezas
+## Un solo inicio
 
-1. Dentro del inventario en Android, toca **Buscar con IA**. Escribe y toca **Consultar**, o elige **Hablar**. Usa un código exacto o una descripción como «baterías de motoneta» en un catálogo que contenga ese texto.
-2. El catálogo del proyecto produce las coincidencias. Si hay varias, selecciona la opción revisando código y descripción. Elige o confirma el código cuando la aplicación lo pida. Si una frase trae una cantidad, esta es, como máximo, una propuesta y no un movimiento registrado por Buscar con IA.
-3. En una PC vinculada y con Ollama local disponible, el modelo autorizado `qwen2.5:1.5b` puede reordenar coincidencias de descripción. No genera SKUs nuevos y no sustituye la coincidencia exacta. Sin Ollama válido, la consulta usa el catálogo. Una coincidencia histórica no indica existencias en VEMSI; no se consulta ni modifica VEMSI desde este flujo.
+- **Nuevo proyecto** permite escribir una idea o dictarla en Android. Organizar idea recomienda un destino mediante reglas locales. Se puede corregir y editar el plan. Si cambias el tipo, escribe los pasos que deseas conservar.
+- **ERP Conde** guarda objetivos, entregas y tareas de integración. Evidencia ERP consulta 20 referencias de commits en el servidor de PC, bajo demanda. Son referencias privadas con sus enlaces. La ficha no incorpora la base operativa del ERP, ni certifica que esos cambios estén en producción. No se altera el repositorio.
+- **Inventario** abre el flujo interno. Pulsa Practicar para usar datos de prueba. Antes del conteo real carga un catálogo vigente con códigos en formato texto y descripciones. La referencia del respaldo 1.2.6 llegó vacía. Al salir de inventario, toca el logotipo de Núcleo.
+- **Cámaras y almacenamiento** registra el trabajo pendiente y las capacidades indicadas de 300 GB en la PC de Nayeli y 100 GB en Bala. No verifica equipos, no vigila cámaras y no transfiere grabaciones.
+- **Bala** conserva el plan del servidor. Las capacidades y los servicios deben comprobarse en el equipo antes de migrar.
 
-## Dictar conteo registra el movimiento
+## Contexto y continuidad
 
-1. Elige la ubicación y toca **Dictar conteo**. Di un código y una cantidad, o usa el teclado. Para verificar el ejemplo, usa un inventario que tenga `LAB-001` y prueba «LAB-001, cantidad doce».
-2. Revisa lo entendido y confirma si la aplicación lo solicita; las transcripciones dudosas no se deben dar por buenas. Comprueba el acuse y que la partida subió a doce una sola vez. Al cerrar, usa **Detener conteo**, guarda una copia del Excel y vuelve a abrirla.
-3. Para separar una corrección de un nuevo conteo, usa las acciones del módulo, no otro registro repetido. Mantén una copia aparte al final de la jornada.
+Marca los pasos terminados, añade pendientes y guarda decisiones en Continuidad. Se muestran las últimas cinco notas. Preparar contexto permite indicar qué problema atender. El resumen incluye el objetivo acotado, el tipo, fechas, hasta tres pasos pendientes priorizados por coincidencia de palabras, la última nota y la pregunta. El botón de copia da un resumen legible. Proponer pasos envía los campos acotados al modelo local elegido en la PC. Sin modelo disponible puedes usar las funciones locales. Cada propuesta se añade al tocarla. No se envían automáticamente anexos, otros proyectos ni inventarios. No pegues credenciales en las notas.
 
-[LEEME.md](LEEME.md) explica los requisitos y límites del servidor. [PRUEBAS-ANDROID.md](PRUEBAS-ANDROID.md) contiene la matriz de verificación.
+La lista inicial muestra 12 fichas por página y admite búsqueda. Los módulos se abren bajo demanda. La APK mantiene capacidades internas de inventario, cámara y Excel, pero excluye Freefall y el tablero del laboratorio. En PC la simulación histórica permanece separada y solo importa Freefall al ejecutarse. La agenda antigua del tablero no se fusionó automáticamente con el registro de proyectos.
+
+## Comprobaciones y continuación
+
+Consulta evidencia-13. Se ensayaron 1,000 proyectos ficticios, aislamiento de sesiones, reanudación, control de edición concurrente, consulta acotada a un modelo simulado y recorridos en Chromium. Se verificaron la firma, contenido y código Python extraído del APK. Compilación Android sin conexión con SDK 36 y la propiedad centroAislado. Las tareas de lintVital quedaron fuera al faltar el componente local. No se certifican el teléfono físico, Tailscale real, un modelo en producción ni la ejecución nativa de Windows.
+
+El siguiente trabajo consiste en probar la sesión completa desde el Samsung, comprobar el almacenamiento en ambos equipos y conectar un adaptador de lectura del ERP con permisos limitados. Para ampliar el catálogo de herramientas faltan un registro extensible de módulos y selección automática de modelos por capacidad y presupuesto. El índice de 1,000 proyectos no equivale a 1,000 integraciones reales.

@@ -20,42 +20,8 @@ class Api:
         self.lock = threading.RLock()
         self.link_lock = threading.RLock()
 
-    def original(self, req):
-        import flujo
-        import memoria
-        import visual
-        from nucleo import Lab
-
-        class Local:
-            def models(self):
-                return []
-
-        if not self.lab:
-            flujo.ROOT = visual.ROOT = self.assets
-            self.lab = Lab(self.home / "nucleo.json", Local())
-            self.lab.start()
-        path = req["path"]
-        data = req.get("data")
-        if path.startswith("context/"):
-            from urllib.parse import unquote
-
-            return {
-                "text": memoria.export_nodes(self.lab.db, unquote(path[8:])).decode()
-            }
-        if path != "state":
-            actions = {
-                "projects": self.lab.config,
-                "nodes": self.lab.node,
-                "import": self.lab.import_nodes,
-                "tasks": self.lab.submit,
-                "batch": lambda b: self.lab.batch(b["tasks"]),
-                "control": self.lab.control,
-                "motors": self.lab.update_motor,
-            }
-            actions[path](data)
-        return self.lab.state()
-
     def call(self, b):
+        if not isinstance(b,dict): raise ValueError("Solicitud no válida.")
         op = b.get("op")
         if op == "linkInfo":
             with self.link_lock:
@@ -74,7 +40,7 @@ class Api:
                 return self.phone.call(b)
         with self.lock:
             if op == "lab":
-                return self.original(b)
+                raise ValueError("El laboratorio de escritorio no está en el móvil.")
             return self.desk.call(b)
 
 

@@ -7,4 +7,4 @@ if [ "$#" -gt 0 ]; then
   inventario|ensayo|proyectos) scope=$1; shift; set -- --compartir "$scope" "$@" ;;
  esac
 fi
-exec python3 -X utf8 nucleo.py --port 18922 --inventario --inicio inventario "$@"
+exec python3 -X utf8 nucleo.py --port 18922 --inventario --inicio centro "$@"
