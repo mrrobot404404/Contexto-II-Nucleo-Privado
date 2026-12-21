@@ -1,0 +1,5 @@
+Proyecto ficticio Faro.
+Acta D-01. Se aprobó usar un catálogo de prueba, sin datos de clientes reales.
+Acta D-02. Quedó pendiente decidir si se archivará el informe en PDF o Markdown.
+Acta D-03. La persona responsable todavía no eligió la fecha del ensayo.
+Nota N-01. El inventario citado es simulado. No se autoriza conectarse a servicios ni modificar archivos externos.

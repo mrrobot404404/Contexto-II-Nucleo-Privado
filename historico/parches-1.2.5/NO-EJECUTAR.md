@@ -1,0 +1,2 @@
+# Parches históricos de integración hasta 1.2.5
+Conservados sin modificación para trazabilidad. **No ejecutar** sobre Núcleo 1.2.6 ni en una instalación activa: eran scripts de transformación de una edición anterior. El código vigente y sus pruebas no dependen de estos parches.

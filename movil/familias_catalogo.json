@@ -1,0 +1,6 @@
+{
+  "bateria": {"label":"Baterías","aliases":["batería","baterías","acumulador","acumuladores"],"exclude_before":["terminal","terminales","borne","bornes","cargador","cargadores","tapa","tapas","cable","cables","soporte","soportes","caja","cajas","tornillo","conector","probador","protector"]},
+  "lubricante": {"label":"Lubricantes","aliases":["aceite","aceites","lubricante","lubricantes"],"exclude_before":["filtro","filtros","bomba","bombas","tapa","tapón","sensor","depósito"]},
+  "llanta": {"label":"Llantas","aliases":["llanta","llantas","neumático","neumáticos"],"exclude_before":["válvula","válvulas","parche","parches","soporte","rin","rines","protector"]},
+  "espejo": {"label":"Espejos","aliases":["espejo","espejos","retrovisor","retrovisores"],"exclude_before":["soporte","soportes","tornillo","tornillos","adaptador","adaptadores"]}
+}

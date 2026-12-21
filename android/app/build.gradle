@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+android {
+    namespace 'mx.conde.nucleo'
+    compileSdk 36
+    defaultConfig {
+        applicationId "mx.conde.nucleo.navlab"
+        minSdk 28
+        targetSdk 36
+        versionCode 9
+        versionName "1.2.6"
+        ndk { abiFilters "arm64-v8a", "x86_64" }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    packagingOptions { jniLibs { useLegacyPackaging = true } }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+}
+chaquopy {
+    defaultConfig {
+        version = "3.12"
+        pyc { src = false }
+    }
+}
+
+dependencies {
+    implementation "com.google.mlkit:text-recognition:16.0.1"
+    implementation "com.google.mlkit:barcode-scanning:17.3.0"
+    implementation "androidx.webkit:webkit:1.12.1"
+}
+def shared = file("../../")
+tasks.register('copiarNucleo', Sync) {
+    into "$buildDir/shared"
+    from(shared) {
+        include 'nucleo.py','memoria.py','enlace.py','flujo.py','visual.py','freefall/**/*.py','movil/*.py','movil/familias_catalogo.json'
+        into 'python'
+    }
+    from(shared) {
+        include 'index.html','assets/**','movil/*.js','movil/*.html','movil/*.css','movil/familias_catalogo.json','movil/*.txt','movil/*.xlsx','freefall/LICENSE'
+        into 'assets/mesa'
+    }
+}
+android.sourceSets.main.assets.srcDir "$buildDir/shared/assets"
+chaquopy.sourceSets.main.srcDir "$buildDir/shared/python"
+tasks.configureEach { task ->
+    if (task.name.startsWith("merge") && (task.name.contains("Python") || task.name.endsWith("Assets"))) task.dependsOn 'copiarNucleo'
+}
+preBuild.dependsOn 'copiarNucleo'
