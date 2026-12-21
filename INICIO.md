@@ -1,5 +1,6 @@
-# Núcleo 1.3 · Proyectos
+# Núcleo 1.4 · Proyectos
 
+Consultar primero Plan-Nucleo-25-dic.md para el ensayo del 25.
 Corte de laboratorio del 21 de diciembre de 2026. Este archivo y EMPEZAR.html describen el nuevo inicio. Los informes 1.2.6 y previos son históricos.
 
 ## Abrir la interfaz

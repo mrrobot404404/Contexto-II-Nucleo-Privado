@@ -293,7 +293,7 @@ class Link:
                 ):
                     raise ValueError("Solo la sesión de Proyectos de esta PC puede consultar sus modelos.")
                 return {}
-            permitted = ("state", "read", "save", "undo", "find", "book")
+            permitted = ("conversar","state", "read", "save", "undo", "find", "book")
             if self.workspace:
                 permitted += ("create", "step", "plan", "dates", "suggest", "centro","orientar","altaCentro","ficha","evidenciaERP","notaCentro","pasoCentro","contexto")
             if (
@@ -304,10 +304,10 @@ class Link:
                 raise ValueError("Esta conexión solo admite el conteo compartido.")
             if op == "suggest":
                 return {}
-            if b["op"] == "read":
+            if b["op"] in ("read","conversar"):
                 self.preview = None
             data = self.desk.call(b)
-            if b["op"] == "read" and "code" in data:
+            if b["op"] in ("read","conversar") and "code" in data:
                 self.viewing = b["p"]
                 self.preview = {
                     k: data[k]

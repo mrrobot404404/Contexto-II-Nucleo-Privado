@@ -35,7 +35,7 @@ from memoria import (
 from visual import SCRIPTED, note
 
 ROLES = ("planeacion", "ejecucion", "despacho")
-RELEASE = "1.3.0-lab"
+RELEASE = "1.4.0-lab"
 PRIO = {"alta": 0, "normal": 1, "baja": 2}
 LABEL = {
     "planeacion": "planear",

@@ -471,6 +471,7 @@ public final class Principal extends Activity {
           return;
         case "other":
           String pkg =
+              b.optString("which").equals("freepad") ? "mx.conde.freepad" :
               b.optString("which").equals("v2")
                   ? "org.nucleo.phone"
                   : "com.teamviewer.teamviewer.market.mobile";
@@ -702,6 +703,7 @@ public final class Principal extends Activity {
   }
 
   private void recognize(Reply request) {
+    AudioRoute.start(this);
     if (!foreground || dead || ears != request) {
       if (ears == request) stopListening();
       return;
@@ -903,6 +905,7 @@ public final class Principal extends Activity {
   }
 
   private void stopListening() {
+    AudioRoute.stop(this);
     Reply r = ears;
     ears = null;
     recognitionGeneration++;

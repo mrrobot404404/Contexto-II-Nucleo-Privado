@@ -450,7 +450,7 @@ def load_catalog_details(raw, *, sheet=None, ignore_presence=False, theoretical=
         if not CODE.fullmatch(code):
             raise ValueError(f"Código no válido en fila {i}. Revisa el archivo.")
         desc = row[di].strip() if di is not None and di < len(row) else ""
-        if desc.startswith("!"):
+        if desc.startswith(("!formula:", "!numeric:")):
             desc = ""
         desc = "".join(c for c in desc if c.isprintable())[:200]
         if code in out and out[code] != desc:

@@ -660,3 +660,9 @@ button[data-a="dates"] {
 @media (min-width: 700px) {
   .counting { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+#ensayar summary{cursor:pointer;font-size:.92rem;color:var(--sub, #ad9ee7);padding:5px 0}
+#dialogo{margin-top:9px}
+#choices>.stack{min-width:0;width:100%;overflow-wrap:anywhere}
+#talk span, #talk {white-space:normal;line-height:1.22}
+#talk {min-height:56px}

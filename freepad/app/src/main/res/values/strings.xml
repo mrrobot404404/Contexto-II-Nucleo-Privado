@@ -1,0 +1,9 @@
+<resources>
+    <string name="description">Ayuda por voz a petición tuya. Lee etiquetas, pulsa controles y escribe en campos visibles. «Ver pantalla» reconoce texto de una captura temporal en el dispositivo. No guarda capturas. Puedes desactivarlo cuando quieras.</string>
+    <style name="Freepad" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#100F18</item>
+        <item name="android:colorAccent">#B299FF</item>
+        <item name="android:navigationBarColor">#100F18</item>
+    </style>
+</resources>

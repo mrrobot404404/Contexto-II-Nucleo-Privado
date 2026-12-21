@@ -38,6 +38,7 @@ async function home(){
  '<div class="between"><h2>Mis proyectos</h2><small>'+ (remote?"En el servidor":app?"En el teléfono":"En esta PC")+'</small></div>'+
  '<form id="find" class="action"><input id="query" placeholder="Buscar proyecto" aria-label="Buscar proyecto" maxlength="90" value="'+esc(q)+'"><button>Buscar</button></form>'+
  '<div class="spaces">'+(list.rows.map(tile).join("")||'<p>Sin coincidencias.</p>')+'</div><div class="action">'+(q?btn("reset","Ver todos"):"")+(offset?btn("prev","Anterior"):"")+(list.more?btn("next","Siguiente"):"")+'</div>'+
+ (app?btn("freepad","Abrir Freepad · Voz en el teléfono","","ghost"):"")+
  '<p class="sub">Elige un proyecto para consultar su avance, sus notas y el siguiente paso.</p>',"home");
 }
 function create(){
@@ -98,6 +99,7 @@ async function act(a,id){
  case "home":return home();
  case "new":return create();
  case "link":return launch("link");
+ case "freepad":return window.mesaSend({op:"other",which:"freepad"});
  case "count":case "project":return launch(a,id);
  case "open":return detail(await call("ficha",{p:id}));
  case "help":return help();

@@ -234,14 +234,17 @@ function count() {
  <section class="stats" id="stats">${stats()}</section>
  <div class="counting"><section class="card stack">
  <div class="between"><span class="sub">Ubicación</span><input id="zone" aria-label="Ubicación" maxlength="50" placeholder="General" value="${e(zone)}"></div>
- <button data-a="mic" class="primary mic" id="speak">${icon("mic")}<span>Dictar conteo</span><small>ES · MX</small></button>
+ <button data-a="bodega" class="primary mic" id="talk">${icon("mic")}<span>Conversar en bodega</span></button>
+ <small id="tema" class="sub" aria-live="polite">${remote?"PC vinculada":"Este equipo"} · Di «chicotes del cero cero tres»</small>
+ <details id="ensayar"><summary>Escribir una frase</summary><form id="dialogo"><div class="row"><input id="frase" maxlength="180" placeholder="El de freno de FT150" aria-label="Frase de bodega" autocomplete="off"><button type="submit" class="iconOnly primary" aria-label="Enviar frase">${icon("send")}</button></div></form></details>
+ <button data-a="mic" class="mic" id="speak">${icon("mic")}<span>Dictar conteo</span><small>ES · MX</small></button>
  ${btn("aiFind", "Buscar con IA", "find", "ghost")}
  <div class="action" id="family-chip" hidden></div>
  <small id="heard" class="sub" aria-live="polite">${heard ? "Entendí: «" + e(heard) + "»" : "Aquí verás lo que entendió el dictado."}</small>
  <div id="feedback" class="stack"><div id="say" aria-live="polite">${trial ? "Prueba «LAB guion cero cero uno, cantidad doce»." : "Di el código y la cantidad de piezas."}</div><div class="action" id="choices" hidden></div></div>
  <form id="entry"><div class="row"><input id="line" maxlength="180" placeholder="Código y cantidad" aria-label="Código y cantidad" autocomplete="off" autocapitalize="characters"><button class="iconOnly primary" type="submit" aria-label="Registrar dictado">${icon("send")}</button></div></form>
  <div class="action">${app ? btn("camera", "Etiqueta", "cam") : ""}${btn("undo", "Deshacer", "undo")}</div>
- <small id="source">${D.products.toLocaleString("es-MX")} códigos · ${e(t.catalog)}</small>
+ <small id="source">${D.products.toLocaleString("es-MX")} códigos · ${D.products?e(t.catalog):"Falta cargar el catálogo con descripciones"}</small>
  ${canImport() ? btn("import", "Actualizar catálogo", "file", "ghost") : ""}
  </section>
  <section class="stack"><button data-a="book" class="primary">${icon("excel")}Guardar copia de Excel</button><small id="fileStatus">${whereExcel()}</small><section class="card list" id="ledger">${ledger()}</section>
@@ -320,7 +323,16 @@ function draw() {
     if (draft) $("#line").value = draft.text || "";
     paintFamily();
     restoreDraft();
+    $("#dialogo").onsubmit = async ev => {
+      ev.preventDefault();
+      const field = $("#frase"), text = field.value.trim();
+      if (!text || processing) return;
+      stopVoice();
+      field.value="";
+      try { await turnoBodega([text],1); } catch(err) { feedback(err.message); }
+    };
     $("#zone").onchange = () => {
+      stopVoice(); resetBodega();
       zone = $("#zone").value.trim().toUpperCase();
       $("#zone").value = zone;
       put(key() + ".zone", zone);
@@ -336,7 +348,7 @@ function draw() {
       if (!v || processing) return;
       stopVoice();
       field.value = "";
-      await processInput([v]);
+      resetBodega(); await processInput([v]);
     };
     if (get(key() + ".pending")) {
       feedback("Hay un envío sin acuse. Recupéralo antes de seguir.");
@@ -360,7 +372,7 @@ async function go(v, id, back = false, resume = false) {
   if (remote && !workspace && v !== "count") {
     parked = {p, peer, title:D?.project?.title || "Conteo compartido"}; remote = false;
   }
-  stopVoice();
+  stopVoice(); resetBodega();
   navState = null; ++navEpoch; heard = "";
   pending = null;
   clearOptions();
@@ -656,6 +668,11 @@ function stopVoice() {
 window.pararVoz = stopVoice;
 function micStatus(hint) {
   const mic = $("#speak"), counting = live && voiceMode === "count";
+  const talk=$("#talk"), speaking=live && voiceMode==="bodega";
+  if (talk) {
+    talk.classList.toggle("live",speaking);
+    talk.innerHTML=icon(speaking?"stop":"mic")+"<span>"+(speaking?"Pausar conversación":"Conversar en bodega")+"</span>";
+  }
   if (mic) {
     mic.classList.toggle("live", counting);
     mic.innerHTML = icon(counting ? "stop" : "mic") +
@@ -672,6 +689,10 @@ async function toggleMic(mode = "count") {
   if (live) { stopVoice(); return; }
   if (processing) return;
   if (mode === "count" && navState) return say("Confirma o cancela la búsqueda con Hablar con IA.");
+  if(mode==="bodega" && (pending || navState || get(key()+".pending"))) {
+    restoreDraft(); return msg("Termina o recupera la captura anterior.");
+  }
+  if(mode!=="bodega") resetBodega();
   voiceMode = mode;
   live = true;
   showHeard("");
@@ -811,7 +832,47 @@ async function command(c) {
 const normalized = (x) => String(x || "").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const numbers = {uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5};
+let bodegaID="";
+function resetBodega(){
+  if(!bodegaID) return;
+  bodegaID="";
+  if($("#tema")) $("#tema").textContent=(remote?"PC vinculada":"Este equipo")+" · Di el producto y su terminación";
+  if(!pending && !navState && !get(key()+".pending")) clearOptions();
+}
+async function turnoBodega(texts,confidence) {
+  if(processing || view!=="count") return;
+  if(get(key()+".pending") || pending || navState) {
+    stopVoice(); restoreDraft(); msg("Termina o recupera la captura anterior."); return;
+  }
+  processing=true;
+  const dialog=bodegaID ||= crypto.randomUUID(), round=voiceRound, origin=key(), where=zone;
+  try {
+    showHeard(texts[0]);
+    const r=await rpc("conversar",{dialog,texts:texts.slice(0,5),zone,instanceId:D.instanceId,
+      doubt:confidence!=null && confidence>=0 && confidence<.72, strict:get("confirm")==="1"});
+    if(round!==voiceRound || view!=="count" || bodegaID!==dialog || origin!==key() ||
+        where!==zone || $("#zone").value.trim().toUpperCase()!==where) return;
+    clearOptions();
+    if(r.stop) { stopVoice(); resetBodega(); feedback(r.say); return; }
+    $("#tema").textContent=(remote?"PC vinculada":"Este equipo")+" · "+(r.familia||"Sin familia elegida");
+    if(r.ready){
+      if(r.ready.zone!==where || !r.ready.code || !Number.isInteger(r.ready.quantity)) throw Error("Verifica la ubicación y repite.");
+      pending=r.ready;
+      await save(r.action);
+      return;
+    }
+    const choices=(r.options||[]).map((x,i)=>btn("bReply",(i+1)+". "+x.code+" · "+x.description,"box","","opción "+(i+1))).join("");
+    const ok=r.say.includes("¿Confirmas?")?btn("bReply","Sí","check","primary","sí"):"";
+    const repeat=r.say.includes("¿Sumar")?btn("bReply","Sumar","plus","","sumar")+btn("bReply","Corregir","check","","corregir"):"";
+    const hint=r.total>5?"<small>Primeras 5 de "+e(r.total)+". Di tipo o modelo.</small>":
+      (r.options && !r.engine?"<small>Di la opción, refina con el modelo o pide «ayúdame a elegir» en la PC.</small>":"");
+    const label=r.code?'<b>'+e(r.code)+' · '+e(r.description)+'</b>':"";
+    options('<div class="stack">'+label+hint+'<div class="action result-actions">'+choices+'</div><div class="action">'+ok+repeat+btn("bReply","Cancelar","close","","cancelar")+'</div></div>');
+    await say(r.say);
+  } finally { processing=false; }
+}
 async function routeDictation(mode, texts, confidence) {
+  if(mode==="bodega") return turnoBodega(texts,confidence);
   if (mode !== "nav") return processInput(texts, confidence);
   const spoken = normalized(texts?.[0]);
   if (!spoken) return say("No entendí la orden. No registré nada.");
@@ -1180,12 +1241,13 @@ document.addEventListener("click", async (ev) => {
   if (!b) return;
   const a = b.dataset.a,
     id = b.dataset.id;
-  if (a !== "mic") b.disabled = true;
+  if (!["mic","bodega"].includes(a)) b.disabled = true;
   try {
-    if (processing && a !== "mic") {
+    if (processing && !["mic","bodega"].includes(a)) {
       msg("Espera a que termine la captura.");
       return;
     }
+    if(bodegaID && ["aiFind","more","camera","undo","find","import","book","pick"].includes(a)){stopVoice();resetBodega();}
     if (a === "centro") {
       if (processing || pending || (view==="count" && get(key()+".pending"))) { msg("Termina o recupera la captura antes de salir."); return; }
       stopVoice(); location.href="/movil/centro.html"; return;
@@ -1298,7 +1360,9 @@ document.addEventListener("click", async (ev) => {
         if (!r.ok) throw Error("No se confirmó el lote.");
       }
       msg("Pasos recibidos. Las tareas de texto requieren un modelo local.");
-    } else if (a === "mic") await toggleMic("count");
+    } else if (a === "bodega") await toggleMic("bodega");
+    else if (a === "bReply") {stopVoice(); await turnoBodega([id],1);}
+    else if (a === "mic") await toggleMic("count");
     else if (a === "voiceMic") await toggleMic("nav");
     else if (a === "aiFind") await openAiSearch();
     else if (a === "more") more();

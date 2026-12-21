@@ -68,7 +68,7 @@ class Arranque(unittest.TestCase):
 
                     status = post("pairInfo")
                     self.assertTrue(status["escritorio"])
-                    self.assertEqual(status["release"], "1.3.0-lab")
+                    self.assertEqual(status["release"], "1.4.0-lab")
                     self.assertEqual(Path(status["folder"]), Path(d) / "prueba")
                     state = post("state")
                     self.assertEqual(state["qty"], 0)

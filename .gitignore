@@ -19,3 +19,7 @@ android/local.properties
 *.idsig
 resultado-*.txt
 artifacts/
+
+freepad/build/
+freepad/app/build/
+freepad/local.properties

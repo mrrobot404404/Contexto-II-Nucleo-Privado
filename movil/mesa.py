@@ -186,6 +186,16 @@ class Mesa:
                         "LAB-CAR-12": "Cargador para acumulador 12N6.5",
                     },
                 )
+            # Ampliar exclusivamente el ejemplo ficticio al actualizar desde 1.3.
+            before = self.db.total_changes
+            self.db.executemany("insert or ignore into products(p,code,description) values(?,?,?)", [
+                (DEMO,"CH-A-003","Chicote de acelerador FT150"),
+                (DEMO,"CH-F-003","Chicote de freno FT150"),
+                (DEMO,"CH-F-002","Chicote de freno FT125"),
+                (DEMO,"ESP-003","Espejo FT150")])
+            if self.db.total_changes != before:
+                sample = dict(self.db.execute("select code,description from products where p=?", (DEMO,)))
+                self.db.execute("update projects set revision=? where id=?", (fp(sample), DEMO))
         for (p,) in self.db.execute("select distinct p from movements").fetchall():
             self.flush(p)
         self._schedule_excel()
@@ -416,6 +426,9 @@ class Mesa:
             from .centro import serve
             with self.lock:
                 return serve(self,b)
+        if b.get("op") == "conversar":
+            from .bodega import converse
+            return converse(self,b)
         if b.get("op") == "find" and b.get("voice") is True:
             from .busqueda_contexto import search
             p = b.get("p", SEED)

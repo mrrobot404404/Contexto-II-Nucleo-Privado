@@ -27,7 +27,9 @@ final class ConteoNativo {
   LinearLayout panel, choices;
   TextView notice, stats, rows, heard;
   EditText input, zone;
-  Button mic, navMic, recoverButton;
+  Button mic, navMic, recoverButton, bodegaMic;
+  boolean bodegaLive;
+  String dialogId="";
   TextView engineBadge;
   String linkedInstance = "";
   JSONObject state, waiting, catalogProposal;
@@ -162,7 +164,7 @@ final class ConteoNativo {
     a.frame.removeAllViews();
     notice = null;
     heard = null;
-    mic = null; navMic = null; recoverButton = null; engineBadge = null;
+    bodegaMic=null; dialogId=""; mic = null; navMic = null; recoverButton = null; engineBadge = null;
     waiting = null;
     catalogMatches = null;
     catalogProposal = null;
@@ -226,7 +228,7 @@ final class ConteoNativo {
                         + "\n"
                         + r.optInt("products")
                         + " códigos  ·  "
-                        + pr.optString("catalog"),
+                        + (r.optInt("products")==0?"Falta cargar el catálogo":pr.optString("catalog")),
                     15,
                     DIM);
                 button(
@@ -235,6 +237,8 @@ final class ConteoNativo {
                     true,
                     () -> contar(BASE));
                 btn("Practicar", () -> contar("ensayo"));
+                btn("Abrir Freepad", () -> send(obj("op","other","which","freepad"),
+                    (v,e)->{if(e!=null)reply(e);}));
                 if (!workspace) btn("Conectar la computadora", this::parear);
                 btn(
                     "Abrir interfaz completa",
@@ -586,7 +590,17 @@ final class ConteoNativo {
           if(!peer.isEmpty()&&!workspace) btn("Recordar esta PC",()->send(obj("op","rememberPc"),(v,e)->reply(e==null?"PC guardada. La próxima vez elígela en Conectar.":e)));
           stats = text("", 16, LILA);
           zone = field("Ubicación · General");
-          mic = button(panel, "Dictar conteo", true, () -> startDictation(false));
+          bodegaMic = button(panel,"Conversar en bodega",true,()->{
+            if(live){ detener();return; }
+            if(busy || waiting!=null || catalogMatches!=null || catalogProposal!=null || blockedByPending()) {
+              if(waiting!=null || catalogMatches!=null || catalogProposal!=null) reply("Termina la captura o búsqueda anterior.");
+              return;
+            }
+            bodegaLive=true;
+            startDictation(false);
+          });
+          text((peer.isEmpty()?"Este equipo":"PC vinculada")+" · Prueba «chicotes del cero cero tres»",14,LILA);
+          mic = button(panel, "Dictar conteo", false, () -> startDictation(false));
           navMic = button(panel, "Buscar con IA", false, this::openAiSearch);
           heard = text("Aquí verás lo que entendió el dictado.", 13, LILA);
           heard.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -616,6 +630,14 @@ final class ConteoNativo {
                 return true;
               });
           btn("Registrar", this::manual);
+          btn("Usar texto como frase de bodega",()->{
+            String phrase = input.getText().toString().trim();
+            if(phrase.isEmpty() || busy || blockedByPending()) return;
+            if(waiting!=null || catalogMatches!=null || catalogProposal!=null){reply("Termina la captura anterior.");return;}
+            detener();
+            input.setText("");
+            dialogTurn(new JSONArray().put(phrase),1,epoch);
+          });
           btn(
               "Leer etiqueta",
               () -> {
@@ -657,7 +679,7 @@ final class ConteoNativo {
                                 book.optString("data")),
                             (v, error) -> reply(error == null ? "Copia guardada." : error)));
               });
-          text(r.optInt("products") + " códigos  ·  " + t.optString("catalog"), 14, DIM);
+          text(r.optInt("products") + " códigos  ·  " + (r.optInt("products")==0?"Carga un catálogo con descripciones":t.optString("catalog")), 14, DIM);
           if (r.isNull("last") && !id.equals("ensayo") && peer.isEmpty())
             btn("Actualizar catálogo", this::abrir);
           if (!peer.isEmpty()) btn("Desconectar", this::desconectar);
@@ -699,6 +721,7 @@ final class ConteoNativo {
   }
 
   void manual() {
+    dialogId="";
     if (busy || blockedByPending()) return;
     String value = input.getText().toString().trim();
     if (value.isEmpty()) return;
@@ -1210,6 +1233,37 @@ final class ConteoNativo {
         "id", UUID.randomUUID().toString(), "action", how));
   }
 
+  private void dialogTurn(JSONArray texts, double confidence, int gen) {
+    if (busy || blockedByPending()) return;
+    if (dialogId.isEmpty()) dialogId=UUID.randomUUID().toString();
+    String where=zone.getText().toString().trim();
+    run(obj("op","conversar","dialog",dialogId,"texts",texts,"zone",where,
+        "doubt",confidence>=0 && confidence<.72), result -> {
+      if(gen!=epoch || !counting) return;
+      if(!where.equals(zone.getText().toString().trim())){
+        dialogId="";reply("Cambió la ubicación. Repite la referencia.");return;
+      }
+      clear();
+      if(result.optBoolean("stop")) {detener(); dialogId="";}
+      if(result.has("ready")){
+        waiting=result.optJSONObject("ready");
+        if(waiting!=null && !waiting.isNull("quantity")) save(result.optString("action"));
+        else reply("Repite la referencia.");
+        return;
+      }
+      engineBadge.setText("Catálogo · "+result.optString("familia","")+" "+result.optString("description",""));
+      JSONArray opts=result.optJSONArray("options");
+      for(int i=0;opts!=null && i<opts.length();i++){
+        int index=i+1;JSONObject opt=opts.optJSONObject(i);
+        button(choices,index+". "+opt.optString("code")+" · "+opt.optString("description"),false,()->{
+          if(busy)return;
+          detener();dialogTurn(new JSONArray().put("opción "+index),1,epoch);
+        });
+      }
+      reply(result.optString("say","Repite."));
+    });
+  }
+
   void startDictation(boolean navigation) {
     if (live) { detener(); return; }
     if (busy || blockedByPending()) return;
@@ -1217,6 +1271,7 @@ final class ConteoNativo {
       reply("Confirma o cancela la búsqueda antes de dictar el conteo.");
       return;
     }
+    if (!bodegaLive) dialogId="";
     voiceNavigation = navigation;
     live = true;
     epoch++;
@@ -1266,7 +1321,8 @@ final class ConteoNativo {
 
   void listen() {
     if (!live || !a.foreground || !counting || a.simple != this) return;
-    if (voiceNavigation) navMic.setText("Detener navegación");
+    if (bodegaLive) bodegaMic.setText("Pausar conversación");
+    else if (voiceNavigation) navMic.setText("Detener navegación");
     else mic.setText("Detener conteo");
     int gen = epoch;
     send(
@@ -1298,12 +1354,15 @@ final class ConteoNativo {
           String raw = texts.optString(0).trim();
           if (heard != null && !raw.isEmpty())
             heard.setText("Entendí: «" + raw.substring(0, Math.min(raw.length(), 180)) + "»");
-          if (voiceNavigation) routeNav(raw);
+          if (bodegaLive) dialogTurn(texts,answer.optDouble("confidence",-1),gen);
+          else if (voiceNavigation) routeNav(raw);
           else read(texts, null, answer.optDouble("confidence", -1) < .72);
         });
   }
 
   void detener() {
+    bodegaLive=false;
+    if (bodegaMic!=null) bodegaMic.setText("Conversar en bodega");
     epoch++;
     live = false;
     voiceNavigation = false;

@@ -1,6 +1,26 @@
 {
   "bateria": {"label":"Baterías","aliases":["batería","baterías","acumulador","acumuladores"],"exclude_before":["terminal","terminales","borne","bornes","cargador","cargadores","tapa","tapas","cable","cables","soporte","soportes","caja","cajas","tornillo","conector","probador","protector"]},
   "lubricante": {"label":"Lubricantes","aliases":["aceite","aceites","lubricante","lubricantes"],"exclude_before":["filtro","filtros","bomba","bombas","tapa","tapón","sensor","depósito"]},
+  "chicote": {"label":"Chicotes","aliases":["chicote","chicotes"],"exclude_before":["soporte","guía","lubricante","funda","abrazadera"]},
   "llanta": {"label":"Llantas","aliases":["llanta","llantas","neumático","neumáticos"],"exclude_before":["válvula","válvulas","parche","parches","soporte","rin","rines","protector"]},
-  "espejo": {"label":"Espejos","aliases":["espejo","espejos","retrovisor","retrovisores"],"exclude_before":["soporte","soportes","tornillo","tornillos","adaptador","adaptadores"]}
+  "espejo": {"label":"Espejos","aliases":["espejo","espejos","retrovisor","retrovisores"],"exclude_before":["soporte","soportes","tornillo","tornillos","adaptador","adaptadores"]},
+  "foco": {"label":"Focos","aliases":["foco","focos"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "manija": {"label":"Manijas","aliases":["manija","manijas"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "eje": {"label":"Ejes","aliases":["eje","ejes"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "pedal": {"label":"Pedales","aliases":["pedal","pedales"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "rin": {"label":"Rines","aliases":["rin","rines"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "filtro": {"label":"Filtros","aliases":["filtro","filtros"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "casco": {"label":"Cascos","aliases":["casco","cascos"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "tapon": {"label":"Tapones","aliases":["tapon","tapones"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "guante": {"label":"Guantes","aliases":["guante","guantes"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "manubrio": {"label":"Manubrios","aliases":["manubrio","manubrios"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "camara": {"label":"Cámaras","aliases":["camara","camaras"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "empaque": {"label":"Empaques","aliases":["empaque","empaques"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "direccional": {"label":"Direccionales","aliases":["direccional","direccionales"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "faro": {"label":"Faros","aliases":["faro","faros"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "regulador": {"label":"Reguladores","aliases":["regulador","reguladores"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "balero": {"label":"Baleros","aliases":["balero","baleros"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "cadena": {"label":"Cadenas","aliases":["cadena","cadenas"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "estator": {"label":"Estatores","aliases":["estator","estatores"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]},
+  "bomba": {"label":"Bombas","aliases":["bomba","bombas"],"exclude_before":["soporte","guia","funda","abrazadera","adaptador","tornillo","protector"]}
 }
