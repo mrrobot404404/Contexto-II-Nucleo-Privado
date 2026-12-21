@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Núcleo · Primer conteo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px clamp(15px,4vw,50px) 45px;max-width:1030px;background:#f8f7fc;color:#201531;font:1rem/1.55 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #dbd6e6}
+header strong{font-size:1.3rem}header small{font-size:.85rem;color:#584476}
+h1,h2,h3{line-height:1.18;margin:1em 0 .45em;letter-spacing:-.025em}
+h1{font-size:clamp(1.8rem,4.2vw,2.8rem)}h2{font-size:1.34rem}p{margin:0 0 .75em}
+.wrapper{display:grid;grid-template-columns:1fr minmax(240px,32%);gap:clamp(20px,5vw,52px);align-items:start}
+article{min-width:0}figure{margin:16px 0}img{width:100%;max-width:316px;border-radius:25px;display:block;margin:auto}
+figcaption{color:#574b6b;font-size:.84rem;margin-top:10px;text-align:center}
+ol{padding-left:1.4em}li{padding-left:.3em;margin-bottom:.8em}
+li::marker{font-weight:700;color:#6d28d9}
+code{font-size:.93em;color:#5b21b6;overflow-wrap:anywhere;background:#f0ebff;padding:.1em .23em}
+details{border-bottom:1px solid #dcd5ea;padding:.55em 0}
+summary{font-weight:650;cursor:pointer;padding:.5em 0;color:#56239b}
+a{color:#5b21b6;text-underline-offset:3px}
+nav{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;margin:1rem 0}
+a,summary{outline-offset:4px}
+aside{border-left:4px solid #7043d9;background:#eee9ff;padding:14px 19px;margin:1em 0}
+footer{font-size:.88rem;margin-top:2em;color:#554769}
+@media(max-width:670px){.wrapper{display:block}figure{margin:24px 0}img{width:76%}}
+@media print{body{padding:0;font-size:11pt}.wrapper{grid-template-columns:1fr 31%}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><strong>Núcleo</strong><small>Edición privada · 1.1</small></header>
+<main>
+<h1>Tu primer conteo en Android</h1>
+<p>Prueba el dictado con un código de práctica. Los ensayos se guardan aparte.</p>
+<nav aria-label="Atajos"><a href="#pc">Usar la computadora</a><a href="#cierre">Preparar el cierre</a><a href="#proyecto">Crear un proyecto</a></nav>
+<div class="wrapper">
+<article>
+<h2>Prueba con doce piezas</h2>
+<ol>
+<li>Descarga la APK en el teléfono. En el ZIP está dentro de <b>Android-instalador</b>. Abre <b>Nucleo-1.1-Android.apk</b> desde Mis archivos. Si aparece <b>Actualizar</b>, conserva la instalación anterior.</li>
+<li>Abre <b>Núcleo → Practicar → Iniciar dictado</b>. Acepta el micrófono. Di «ele a be guion cero cero uno, cantidad doce». Si te pregunta, confirma con «sí».</li>
+<li>Comprueba que aparezcan <b>LAB-001</b> y <b>12 piezas</b>. Si el dictado no está disponible, escribe <code>LAB-001 12</code> en el campo de código y envíalo.</li>
+<li>Toca <b>Guardar copia de Excel</b> y elige Descargas. Abre el libro y revisa las hojas Conteo y Movimientos.</li>
+</ol>
+<aside>Si repites una clave en la misma ubicación, di «sumar» para añadir piezas o «corregir» para reemplazar la cantidad. Usa «cancelar» para descartar la propuesta.</aside>
+<h2 id="pc">Llevar el Excel en la computadora</h2>
+<p>Conecta ambos equipos a la misma red privada de Tailscale. Extrae el ZIP completo en Windows de 64 bits. Abre <b>ABRIR-INVENTARIO.cmd</b> y deja la ventana abierta.</p>
+<p>En <b>Conectar</b>, elige <b>Compartir proyectos</b> para trabajar con todos los proyectos de esa carpeta o <b>Compartir este inventario</b> para autorizar uno. En el teléfono, toca <b>Conectar la computadora</b>. Introduce la IP privada y el código temporal de ocho dígitos que aparecen en la PC.</p>
+<p>Verifica que el teléfono indique <b>Servidor</b> o <b>PC conectada</b>. La computadora guarda el libro en <b>Nucleo-Inventario</b>, dentro de tu carpeta de usuario. Los conteos previos del teléfono se quedan en el teléfono.</p>
+</article>
+<figure><img src="evidencia/v11/telefono-resultado.png" alt="Vista de la práctica en una sesión de servidor con LAB-001, 12 piezas y una partida guardada"><figcaption>Práctica verificada en la interfaz móvil simulada. En modo local el indicador de conexión cambia.</figcaption></figure>
+</div>
+<h2 id="cierre">Antes de contar en la bodega</h2>
+<p>Abre <b>Preparar el inventario → Catálogo</b> en el equipo que llevará el libro. Actualiza los 2,591 códigos del 2 de noviembre de 2026 con tu CSV o XLSX vigente. La columna Código o SKU debe estar en formato de texto. El catálogo queda fijo desde el primer movimiento y no hay consulta en vivo a VEMSI.</p>
+<p><b>Inventario · cierre de año</b> tiene fechas editables del 26 de diciembre de 2026 al 2 de enero de 2027. Abre el inventario y escribe tu ubicación al cambiar de zona. El teléfono puede dictar o leer etiquetas mientras la aplicación esté visible.</p>
+<h2 id="proyecto">Para una idea nueva</h2>
+<p>Ve a <b>Inicio → Nuevo proyecto</b>. Dicta o escribe tu idea, elige <b>Organizar idea</b>, ajusta los pasos y pulsa <b>Crear proyecto</b>. Si usas Ollama en tu servidor, prueba <b>Plan con IA local</b>. En la interfaz completa puedes compartir el texto con ChatGPT y pegar las acciones de vuelta.</p>
+<details><summary>Ver cómo se abre en Android 17</summary>
+<p>Estas capturas corresponden a la vista nativa en un emulador de Android 17. La interfaz completa usa los mismos proyectos.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:24px">
+<figure><img src="evidencia/v11/android17-inicio.png" alt="Inicio con Nuevo proyecto, inventario, Practicar y Conectar la computadora"><figcaption>Inicio tras actualizar a 1.1</figcaption></figure>
+<figure><img src="evidencia/v11/android17-practica.png" alt="Ensayo con los botones para dictar, leer etiqueta y guardar copia de Excel"><figcaption>Práctica separada del conteo real</figcaption></figure>
+</div></details>
+<h2>Si algo se detiene</h2>
+<details><summary>Android intenta mostrar una vista previa o pide una dirección</summary><p>Guarda la APK en Descargas y ábrela desde Mis archivos. Si ya instalaste varias pruebas, busca la aplicación llamada <b>Núcleo</b>. La que se llama Núcleo · Laboratorio necesita un servidor HTTPS. Conserva tus datos y exporta el libro antes de retirar cualquier versión.</p></details>
+<details><summary>La computadora no abre la página</summary><p>Con el lanzador abierto, visita <a href="http://127.0.0.1:18922/movil/inicio.html">Núcleo en esta computadora</a> desde la misma PC. Si usas Ubuntu con Python 3.12 y Tailscale, abre la carpeta en una terminal y ejecuta <code>sh iniciar-servidor.sh proyectos</code> para vincular el teléfono.</p></details>
+<details><summary>Se cortó la conexión después de dictar</summary><p>Vuelve a conectar el mismo proyecto y pulsa <b>Recuperar folio</b> si aparece. Comprueba el total antes de dictar de nuevo. Si el libro quedó bloqueado en Windows, ciérralo en Excel y actualiza el conteo.</p></details>
+<footer>Consulta <a href="INICIO.md">INICIO.md</a> para los comandos de voz, el respaldo y el servidor, y <a href="PRUEBAS-ANDROID.md">PRUEBAS-ANDROID.md</a> para la evidencia. Conserva el ZIP y la APK en privado.</footer>
+</main></body></html>

@@ -1,0 +1,7 @@
+Núcleo · Android y PC
+21 de diciembre de 2026
+Rama local lab/android
+Checkpoint e2d2b93c56318bb0303a1b9c70f22b24e3619c36
+Android 1.1.0 · mx.conde.nucleo
+SHA-256 de Nucleo-1.1-Android.apk d4bf7a069537e17528ae5816c612bfdd1e91da38f0bc77bd2c3e092bb6488adf
+Abre EMPEZAR.html para empezar. Lee INICIO.md para las instrucciones detalladas y PRUEBAS-ANDROID.md para consultar los resultados.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#100f17" />
+    <title>Núcleo · Proyectos</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/movil/movil.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <button id="logo" data-a="home" aria-label="Inicio de Núcleo">
+          <svg viewBox="0 0 40 40">
+            <g stroke-width="3.4" fill="none" stroke-linecap="round">
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="11"
+                ry="18"
+                stroke="#b4a2ff"
+                transform="rotate(39 20 20)"
+              />
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="11"
+                ry="18"
+                stroke="#8761ff"
+                transform="rotate(-39 20 20)"
+              />
+            </g>
+            <circle cx="20" cy="20" r="3.6" fill="#c6b3ff" /></svg
+          >Núcleo
+        </button>
+        <button data-a="link" id="where" class="muted">Local</button>
+      </div>
+    </header>
+    <main id="main" class="wrap"><p>Abriendo tus proyectos…</p></main>
+    <nav><div id="nav" class="wrap"></div></nav>
+    <div id="toast" role="status" hidden></div>
+    <dialog><div id="panel"></div></dialog>
+    <div hidden><canvas id="orb" aria-hidden="true"></canvas></div>
+    <script src="/assets/orb.js"></script>
+    <script src="/movil/puente.js"></script>
+    <script src="/movil/movil.js"></script>
+  </body>
+</html>
