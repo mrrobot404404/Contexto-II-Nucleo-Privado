@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.lock
+nucleo-*.json*
+*.tmp
+*.sqlite*
+*.bak
+*.faro/
+.ruff_cache/
+.venv/
+.env

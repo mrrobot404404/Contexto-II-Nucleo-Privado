@@ -1,0 +1,6 @@
+# Solo para pruebas y funciones opcionales. El arranque local usa la biblioteca estándar.
+httpx==0.28.1
+mcp==1.30.0
+uvicorn==0.52.1
+playwright==1.62.0
+psycopg[binary]==3.3.10

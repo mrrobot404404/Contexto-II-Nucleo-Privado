@@ -1,0 +1,171 @@
+{
+  "comando": "python -m unittest -v",
+  "python": "3.12.16",
+  "suite": "Núcleo con Freefall",
+  "pruebas": 37,
+  "resultado": "OK",
+  "casos": [
+    {
+      "caso": "test_acuse.AcuseHTTP.test_recibo_persistente_sin_reenvio_ni_modelo",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_bala.Arranque.test_ensayo_con_y_sin_modelo",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_bala.Arranque.test_fallo_arranque_conserva_unidad_anterior",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_bala.Arranque.test_servicio_simulado_y_copia",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_bala.Arranque.test_version_portatil_sin_paquetes",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_contradiccion_sustitucion_y_falta_cuota",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_credenciales_y_costo",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_faro_local",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_faro_visual_espera_si_freefall_apagado",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_faro_visual_folio_unico_con_vision",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_faro_visual_omite_respuesta_incorrecta_y_continua",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_freefall_real_acentos_y_eventos",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_fuentes_minimas_version_y_proyecto",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_jsonl_portable",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_lote_todo_o_nada",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_migracion_con_respaldo",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_n04_reconcilia_si_cae_tras_resultado",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_no_reenvio_al_recuperar_tras_pausa",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_prioridad_lote_error_y_continuidad",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_privado_con_clave_y_origen",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_recepcion_no_ejecuta_ni_visual",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_sin_duplicados_bajo_concurrencia",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_tres_fallos_no_bloquean_freefall",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.Flujos.test_visual_vision_e_imagen_fija",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_integracion.MCP.test_cliente_mcp_y_casos_sin_confirmacion",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_atomic_save_failure_and_surrogate_do_not_mutate_ram",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_data_lock_blocks_second_instance",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_failure_and_interruption_are_not_replayed",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_http_rejects_foreign_origin_and_accepts_browser_contract",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_http_security_motors_conflict_and_errors",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_implicit_model_persisted_and_motor_contract",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_ollama_incomplete_and_oversized_responses_fail_without_retry",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_post_ollama_save_failure_and_restart_or_surrogate_do_not_replay",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_post_ollama_save_failure_keeps_truth_and_flushes_without_replay",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_priority_switch_role_and_model_without_binding_task",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_same_task_survives_restart_without_second_effect",
+      "resultado": "OK"
+    },
+    {
+      "caso": "test_nucleo.Flows.test_unavailable_role_does_not_block_eligible_work",
+      "resultado": "OK"
+    }
+  ],
+  "regresion_independiente": {
+    "suite": "Piloto anterior, sin cambios",
+    "comando": "python -m pytest -q",
+    "resultado": "65 passed, 3 warnings",
+    "advertencias": [
+      "anyio · CallSpec2 en desuso",
+      "httpx · cookies por solicitud en dos pruebas de navegador"
+    ]
+  },
+  "postgres": "16.2",
+  "dispositivos_fisicos": false,
+  "ollama": "simulado por HTTP",
+  "freefall": "0.3.0 · ejecutor real sobre formulario ficticio",
+  "mcp": "HTTP con puente simulado"
+}

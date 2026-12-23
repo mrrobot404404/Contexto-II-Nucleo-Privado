@@ -1,0 +1,34 @@
+{
+  "storage": "JSON local",
+  "browser": "158.0.8127.0",
+  "views": [
+    "1366x850",
+    "375x812",
+    "320x820",
+    "390x820",
+    "768x820",
+    "1024x820",
+    "1440x820"
+  ],
+  "compared_models": [
+    "fixture:1",
+    "fixture:2"
+  ],
+  "committed_before_restart": 10,
+  "pid_changed": true,
+  "recovered": 12,
+  "inference_http_calls": 7,
+  "repeated_requests_added": 0,
+  "interrupted_replayed": false,
+  "real_desktop": false,
+  "ollama": "simulado por HTTP",
+  "freefall": "Brain, SafetyGate, Executor y reproducción de eventos en Chromium",
+  "fixture_saved": "Informe de prueba listo",
+  "ollama_to_freefall_saved": "Abiertas · D-02 y D-03",
+  "completed": 10,
+  "expected_failures": [
+    "INTERRUMPIDA",
+    "RESPUESTA_INVALIDA"
+  ],
+  "js_errors": []
+}

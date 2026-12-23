@@ -1,0 +1,1173 @@
+{
+  "breakers": {
+    "faro": {
+      "failures": 0,
+      "until": 0
+    },
+    "freefall": {
+      "failures": 0,
+      "until": 0
+    },
+    "ollama": {
+      "failures": 0,
+      "until": 0
+    },
+    "ollama-alterno": {
+      "failures": 0,
+      "until": 0
+    }
+  },
+  "motors": [
+    {
+      "active": true,
+      "id": "ollama",
+      "kind": "local",
+      "model": "fixture:2",
+      "name": "Ollama",
+      "roles": [
+        "ejecucion",
+        "planeacion",
+        "despacho"
+      ],
+      "models": [
+        "fixture:1",
+        "fixture:2"
+      ],
+      "reason": "",
+      "available": true
+    },
+    {
+      "active": true,
+      "id": "ollama-alterno",
+      "kind": "local",
+      "model": "fixture:1",
+      "name": "Ollama alterno",
+      "roles": [
+        "ejecucion"
+      ],
+      "models": [
+        "fixture:1",
+        "fixture:2"
+      ],
+      "reason": "",
+      "available": true
+    },
+    {
+      "active": true,
+      "id": "freefall",
+      "kind": "visual",
+      "model": "fake:faro",
+      "name": "Freefall",
+      "roles": [
+        "visual"
+      ],
+      "models": [
+        "fake:faro",
+        "ollama:fixture:1",
+        "ollama:fixture:2"
+      ],
+      "reason": "",
+      "available": true
+    },
+    {
+      "active": true,
+      "id": "faro",
+      "kind": "fixed",
+      "model": "reglas:faro",
+      "name": "Faro",
+      "roles": [
+        "faro"
+      ],
+      "models": [
+        "reglas:faro"
+      ],
+      "reason": "",
+      "available": true
+    }
+  ],
+  "nodes": [
+    {
+      "active": true,
+      "id": "4becae8c-e19d-41a5-b0d9-28199c01fcac",
+      "kind": "evidencia",
+      "links": [],
+      "project": "Faro",
+      "revision": "v1",
+      "source": "Acta Faro",
+      "summary": "D-02 y D-03 siguen abiertas.",
+      "title": "Documento de prueba",
+      "version": 1
+    },
+    {
+      "active": true,
+      "id": "62365f07-3eb1-420a-a9f1-d1ff68253ef0",
+      "kind": "decision",
+      "links": [
+        {
+          "id": "4becae8c-e19d-41a5-b0d9-28199c01fcac",
+          "rel": "depende_de"
+        }
+      ],
+      "project": "Faro",
+      "revision": "v1",
+      "source": "Acta Faro",
+      "summary": "Consulta el acta de ensayo.",
+      "title": "Revisar el acta vigente",
+      "version": 1
+    }
+  ],
+  "paused": false,
+  "projects": {
+    "Ensayo": {
+      "budget": 0,
+      "context_bytes": 12000
+    },
+    "Faro": {
+      "budget": 10235,
+      "context_bytes": 12000
+    }
+  },
+  "tasks": [
+    {
+      "assignment": {
+        "id": "freefall",
+        "motor": "Freefall",
+        "model": "fake:faro"
+      },
+      "id": "6572969f-0905-48e4-9f24-355f8ab278cc",
+      "input_sha256": "a8420570c7f6d8422837097928b6a363200d606ec1092481068b626916b75756",
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "receipt": {
+        "received_at": "2026-12-21T01:24:22.069+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "6572969f-0905-48e4-9f24-355f8ab278cc",
+        "status": "recibida"
+      },
+      "role": "visual",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Visual: Recuperada",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:22.069+00:00"
+        },
+        {
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:22.241+00:00",
+          "id": "freefall",
+          "motor": "Freefall",
+          "model": "fake:faro"
+        },
+        {
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:22.246+00:00",
+          "latency_ms": 4.94
+        }
+      ],
+      "attempt": "36764035-f6c1-4320-98fb-cb2f334caa23",
+      "manifest": {
+        "project": "Faro",
+        "nodes": [],
+        "bytes": 0,
+        "limits": {
+          "budget": 10235,
+          "context_bytes": 12000
+        }
+      },
+      "result": "Nota guardada en la pantalla ficticia de Faro.\nRecuperada",
+      "latency_ms": 4.94,
+      "proof": {
+        "visual": {
+          "version": "0.3.0",
+          "revision": "67d375713405aab12cea4bc5eadab121d822af71",
+          "mode": "dry-run",
+          "model": "fake:faro",
+          "provider": "fake:faro",
+          "commands": 4,
+          "frame_sha256": "e26e273fecf713c1de9e4dd050673a299e6df29c50cc5ec5060794e88d09b7d8",
+          "events": [
+            {
+              "kind": "click",
+              "x": 310,
+              "y": 225
+            },
+            {
+              "kind": "type",
+              "text": "Recuperada"
+            },
+            {
+              "kind": "click",
+              "x": 183,
+              "y": 310
+            }
+          ],
+          "saved": "Recuperada",
+          "status": "done"
+        },
+        "status": "CONFIRMED",
+        "effect_key": "mesa:6572969f-0905-48e4-9f24-355f8ab278cc",
+        "payload_hash": "62dabcd15bb6a73b08060856b51179b308b42c896d7ad9371502092af15d97de",
+        "cost_minor": 0,
+        "request_id": "6572969f-0905-48e4-9f24-355f8ab278cc",
+        "result_sha256": "eb35bf78c465c78b2a216a4b561affe147d3b0df0d3c9f8a89912aea01ed98ad",
+        "input_sha256": "a8420570c7f6d8422837097928b6a363200d606ec1092481068b626916b75756",
+        "latency_ms": 4.94,
+        "utc": "2026-12-21T01:24:22.246+00:00",
+        "mode": "laboratorio",
+        "assignment": {
+          "id": "freefall",
+          "motor": "Freefall",
+          "model": "fake:faro"
+        },
+        "manifest_sha256": "9e81dce3e9d6f2926f59f045bc61e7aee0c711e0899e9ccbf40346141d205603"
+      }
+    },
+    {
+      "assignment": {
+        "id": "ollama",
+        "model": "fixture:2",
+        "motor": "Ollama"
+      },
+      "attempt": "7c74bc05-1bcd-44ca-8ceb-485c0ab02604",
+      "id": "06d5be2f-10d2-484f-8b7d-fec97e416f68",
+      "input_sha256": "f2da3b0140edf2346408e1e84a8ae412d3a4720ddca9a4e568f3b8258536b0d4",
+      "manifest": {
+        "bytes": 521,
+        "limits": {
+          "budget": 10235,
+          "context_bytes": 12000
+        },
+        "nodes": [
+          {
+            "id": "4becae8c-e19d-41a5-b0d9-28199c01fcac",
+            "revision": "v1",
+            "sha256": "c7ceeb29c3eefb51d7b21d8c20a5f31f772ba27749cb2bb0e68b7bdcf3976c41",
+            "source": "Acta Faro",
+            "version": 1
+          },
+          {
+            "id": "62365f07-3eb1-420a-a9f1-d1ff68253ef0",
+            "revision": "v1",
+            "sha256": "dab339197a8210ae170cb92fd102a4d422ea77523343efdca4ac5616a58ba6e1",
+            "source": "Acta Faro",
+            "version": 1
+          }
+        ],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "receipt": {
+        "received_at": "2026-12-21T01:24:22.069+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "06d5be2f-10d2-484f-8b7d-fec97e416f68",
+        "status": "recibida"
+      },
+      "role": "ejecucion",
+      "status": "fallida",
+      "target": "auto",
+      "text": "LENTO",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:22.069+00:00"
+        },
+        {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:22.072+00:00"
+        },
+        {
+          "status": "fallida",
+          "utc": "2026-12-21T01:24:22.236+00:00",
+          "code": "INTERRUMPIDA",
+          "latency_ms": null
+        }
+      ],
+      "code": "INTERRUMPIDA",
+      "reason": "Ejecución interrumpida. No se repitió automáticamente.",
+      "latency_ms": null
+    },
+    {
+      "assignment": {
+        "id": "ollama",
+        "model": "fixture:2",
+        "motor": "Ollama + Freefall",
+        "visual_model": "fake:faro"
+      },
+      "attempt": "7417d0d9-e0d7-4eea-b8b8-71137815b631",
+      "id": "95f5e802-f7bb-4722-9891-f2982992ac88",
+      "input_sha256": "a50a99add64460c6a34cf9be32c455bf9630ec1423f34f106b588536081647d6",
+      "latency_ms": 9.84,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 10235,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "proof": {
+        "assignment": {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama + Freefall",
+          "visual_model": "fake:faro"
+        },
+        "confirmed_model": "fixture:2",
+        "cost_minor": 0,
+        "decisions": [
+          "D-02",
+          "D-03"
+        ],
+        "effect_key": "mesa:95f5e802-f7bb-4722-9891-f2982992ac88",
+        "input_sha256": "a50a99add64460c6a34cf9be32c455bf9630ec1423f34f106b588536081647d6",
+        "latency_ms": 9.84,
+        "manifest_sha256": "9e81dce3e9d6f2926f59f045bc61e7aee0c711e0899e9ccbf40346141d205603",
+        "mode": "laboratorio",
+        "model_output_sha256": "8710a027a368f772d8720ea24db41c8b16cb5eea2148c8350bcfe9d2e59f2c4e",
+        "payload_hash": "2ae73738072131e135735e720a62b2515f3a8dd90e79c0a69b65417f583d3c5c",
+        "request_id": "95f5e802-f7bb-4722-9891-f2982992ac88",
+        "result_sha256": "9e8acb031b4a5b39a574377d4cf292b28c7ed8e3d67c389c4f7956e804c434c3",
+        "source_sha256": "278d872fd6fadbce36783467d5e9ef0a7c9d74d30154d25d6fae288fca810a90",
+        "status": "CONFIRMED",
+        "usage": {
+          "eval_count": 10,
+          "prompt_eval_count": 21
+        },
+        "utc": "2026-12-21T01:24:21.906+00:00",
+        "visual": {
+          "commands": 4,
+          "events": [
+            {
+              "kind": "click",
+              "x": 310,
+              "y": 225
+            },
+            {
+              "kind": "type",
+              "text": "Abiertas · D-02 y D-"
+            },
+            {
+              "kind": "type",
+              "text": "03"
+            },
+            {
+              "kind": "click",
+              "x": 183,
+              "y": 310
+            }
+          ],
+          "frame_sha256": "e26e273fecf713c1de9e4dd050673a299e6df29c50cc5ec5060794e88d09b7d8",
+          "mode": "dry-run",
+          "model": "fake:faro",
+          "provider": "fake:faro",
+          "revision": "67d375713405aab12cea4bc5eadab121d822af71",
+          "saved": "Abiertas · D-02 y D-03",
+          "status": "done",
+          "version": "0.3.0"
+        }
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:21.892+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "95f5e802-f7bb-4722-9891-f2982992ac88",
+        "status": "recibida"
+      },
+      "result": "El modelo identificó las dos decisiones abiertas. Freefall guardó la nota en la pantalla ficticia.\nAbiertas · D-02 y D-03",
+      "role": "faro_visual",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Revisar las decisiones del caso Faro",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:21.892+00:00"
+        },
+        {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama + Freefall",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:21.896+00:00",
+          "visual_model": "fake:faro"
+        },
+        {
+          "latency_ms": 9.84,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:21.906+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "ollama-alterno",
+        "model": "fixture:1",
+        "motor": "Ollama alterno"
+      },
+      "attempt": "60c8518f-eba3-4bce-b86b-4ebd579c0ab4",
+      "id": "077cc212-7d32-43e2-b2c7-ccd6c75dc9a3",
+      "input_sha256": "7f19244fe032460956b1dd443b4bc21e25756c5e6bbea7292770fcd10916a801",
+      "latency_ms": 1.65,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 0,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Ensayo"
+      },
+      "nodes": [],
+      "priority": "baja",
+      "project": "Ensayo",
+      "proof": {
+        "assignment": {
+          "id": "ollama-alterno",
+          "model": "fixture:1",
+          "motor": "Ollama alterno"
+        },
+        "confirmed_model": "fixture:1",
+        "cost_minor": 0,
+        "effect_key": "mesa:077cc212-7d32-43e2-b2c7-ccd6c75dc9a3",
+        "input_sha256": "7f19244fe032460956b1dd443b4bc21e25756c5e6bbea7292770fcd10916a801",
+        "latency_ms": 1.65,
+        "manifest_sha256": "0d58f869690b983275b758b8327bdc49053dbdd204c350e6d408f9566001853e",
+        "mode": "laboratorio",
+        "payload_hash": "f9602d74b21223f9f7ae8b52bdd8c2cd290265cbc64d0be106c77030993c6d98",
+        "request_id": "077cc212-7d32-43e2-b2c7-ccd6c75dc9a3",
+        "result_sha256": "890af54fc0cb631f9452ae9e9bcee46aad7581426bf61081cbd69087e75c3787",
+        "status": "CONFIRMED",
+        "usage": {
+          "eval_count": 10,
+          "prompt_eval_count": 21
+        },
+        "utc": "2026-12-21T01:24:19.495+00:00"
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:19.488+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "077cc212-7d32-43e2-b2c7-ccd6c75dc9a3",
+        "status": "recibida"
+      },
+      "result": "Propuesta de laboratorio",
+      "role": "ejecucion",
+      "status": "terminada",
+      "target": "ollama-alterno",
+      "text": "Describir un semáforo",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:19.488+00:00"
+        },
+        {
+          "id": "ollama-alterno",
+          "model": "fixture:1",
+          "motor": "Ollama alterno",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:19.494+00:00"
+        },
+        {
+          "latency_ms": 1.65,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:19.495+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "ollama",
+        "model": "fixture:2",
+        "motor": "Ollama"
+      },
+      "attempt": "ce09476f-29c8-43bc-b603-1de7eeec1798",
+      "id": "080db3bb-ad64-4a32-9b37-67b7f73deed7",
+      "input_sha256": "e3f47ec7f070bf9c332330812633efe6e1bf9ea171b43c0ac6bd6b24e5024b0d",
+      "latency_ms": 1.07,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 0,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Ensayo"
+      },
+      "nodes": [],
+      "priority": "baja",
+      "project": "Ensayo",
+      "proof": {
+        "assignment": {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama"
+        },
+        "confirmed_model": "fixture:2",
+        "cost_minor": 0,
+        "effect_key": "mesa:080db3bb-ad64-4a32-9b37-67b7f73deed7",
+        "input_sha256": "e3f47ec7f070bf9c332330812633efe6e1bf9ea171b43c0ac6bd6b24e5024b0d",
+        "latency_ms": 1.07,
+        "manifest_sha256": "0d58f869690b983275b758b8327bdc49053dbdd204c350e6d408f9566001853e",
+        "mode": "laboratorio",
+        "payload_hash": "018cb2ffa26eeb464e35d9e83782f6a4c6befa27adccba3e75392e9aa1c732d3",
+        "request_id": "080db3bb-ad64-4a32-9b37-67b7f73deed7",
+        "result_sha256": "890af54fc0cb631f9452ae9e9bcee46aad7581426bf61081cbd69087e75c3787",
+        "status": "CONFIRMED",
+        "usage": {
+          "eval_count": 10,
+          "prompt_eval_count": 21
+        },
+        "utc": "2026-12-21T01:24:19.492+00:00"
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:19.488+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "080db3bb-ad64-4a32-9b37-67b7f73deed7",
+        "status": "recibida"
+      },
+      "result": "Propuesta de laboratorio",
+      "role": "ejecucion",
+      "status": "terminada",
+      "target": "ollama",
+      "text": "Describir un semáforo",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:19.488+00:00"
+        },
+        {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:19.490+00:00"
+        },
+        {
+          "latency_ms": 1.07,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:19.492+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "ollama",
+        "model": "fixture:2",
+        "motor": "Ollama"
+      },
+      "attempt": "a83ca91a-af7f-4304-8cb8-7f65b36d1287",
+      "id": "1cc5d0de-a9bc-4abd-9bda-6bc4e859c644",
+      "input_sha256": "458fae02e46e6733fb02f9f689d5f912328a5dc88bd767298173fa16eccedf2d",
+      "latency_ms": 87.81,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 10235,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "proof": {
+        "assignment": {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama"
+        },
+        "confirmed_model": "fixture:2",
+        "cost_minor": 0,
+        "effect_key": "mesa:1cc5d0de-a9bc-4abd-9bda-6bc4e859c644",
+        "input_sha256": "458fae02e46e6733fb02f9f689d5f912328a5dc88bd767298173fa16eccedf2d",
+        "latency_ms": 87.81,
+        "manifest_sha256": "9e81dce3e9d6f2926f59f045bc61e7aee0c711e0899e9ccbf40346141d205603",
+        "mode": "laboratorio",
+        "n01_recibo": {
+          "codigo_error": null,
+          "efecto_id": "a83ca91a-af7f-4304-8cb8-7f65b36d1287",
+          "estado": "CONFIRMADO",
+          "hash_entrada": "278d872fd6fadbce36783467d5e9ef0a7c9d74d30154d25d6fae288fca810a90",
+          "latencia_ms": 64,
+          "modelo_usado": "fixture:2",
+          "resultado_ref": "urn:nucleo:n04:cf5b6863a4504f80d3e6c5b2c4e964145ccf863ba273d2f9e3165cd55669358f"
+        },
+        "payload_hash": "da7c8a2b0e3ef87aad26cf62d4946355bb8b723d29415846f72e81e8f1f93635",
+        "request_id": "1cc5d0de-a9bc-4abd-9bda-6bc4e859c644",
+        "result_sha256": "cf5b6863a4504f80d3e6c5b2c4e964145ccf863ba273d2f9e3165cd55669358f",
+        "status": "CONFIRMED",
+        "utc": "2026-12-21T01:24:17.257+00:00"
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:17.021+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "1cc5d0de-a9bc-4abd-9bda-6bc4e859c644",
+        "status": "recibida"
+      },
+      "result": "D-02 y D-03 abiertas. D-01 aprobada.",
+      "role": "faro_ia",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Revisar las decisiones del caso Faro",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:17.021+00:00"
+        },
+        {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:17.169+00:00"
+        },
+        {
+          "latency_ms": 87.81,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:17.257+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "ollama",
+        "model": "fixture:2",
+        "motor": "Ollama"
+      },
+      "attempt": "319e9cfe-cbcb-447c-903c-0409aa21187e",
+      "code": "RESPUESTA_INVALIDA",
+      "id": "233dc9c4-fea5-44c0-93fb-14df85b3b901",
+      "input_sha256": "a0416b6d7bfb30b4c078b9a5548d9e720b713a9bfb70900279f7ffffe1d84a1f",
+      "latency_ms": 1.34,
+      "manifest": {
+        "bytes": 521,
+        "limits": {
+          "budget": 10235,
+          "context_bytes": 12000
+        },
+        "nodes": [
+          {
+            "id": "4becae8c-e19d-41a5-b0d9-28199c01fcac",
+            "revision": "v1",
+            "sha256": "c7ceeb29c3eefb51d7b21d8c20a5f31f772ba27749cb2bb0e68b7bdcf3976c41",
+            "source": "Acta Faro",
+            "version": 1
+          },
+          {
+            "id": "62365f07-3eb1-420a-a9f1-d1ff68253ef0",
+            "revision": "v1",
+            "sha256": "dab339197a8210ae170cb92fd102a4d422ea77523343efdca4ac5616a58ba6e1",
+            "source": "Acta Faro",
+            "version": 1
+          }
+        ],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "reason": "No se confirmó un resultado. El lote continúa sin repetir esta tarea.",
+      "receipt": {
+        "received_at": "2026-12-21T01:24:16.908+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "233dc9c4-fea5-44c0-93fb-14df85b3b901",
+        "status": "recibida"
+      },
+      "role": "ejecucion",
+      "status": "fallida",
+      "target": "auto",
+      "text": "ERROR de ejemplo",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:16.908+00:00"
+        },
+        {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:17.165+00:00"
+        },
+        {
+          "code": "RESPUESTA_INVALIDA",
+          "latency_ms": 1.34,
+          "status": "fallida",
+          "utc": "2026-12-21T01:24:17.167+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "freefall",
+        "model": "fake:faro",
+        "motor": "Freefall"
+      },
+      "attempt": "5da8d175-3c85-443e-bfb4-1ccff7b77233",
+      "id": "b1c60907-fb5c-4027-b0ff-8f374c7984fa",
+      "input_sha256": "93c586c77975bd00ce3e4d4174b78aab60d3fbcbb4188289fc91f356746d2684",
+      "latency_ms": 2.3,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 10235,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "proof": {
+        "assignment": {
+          "id": "freefall",
+          "model": "fake:faro",
+          "motor": "Freefall"
+        },
+        "cost_minor": 0,
+        "effect_key": "mesa:b1c60907-fb5c-4027-b0ff-8f374c7984fa",
+        "input_sha256": "93c586c77975bd00ce3e4d4174b78aab60d3fbcbb4188289fc91f356746d2684",
+        "latency_ms": 2.3,
+        "manifest_sha256": "9e81dce3e9d6f2926f59f045bc61e7aee0c711e0899e9ccbf40346141d205603",
+        "mode": "laboratorio",
+        "payload_hash": "e9197d5a5e9c7a77e357ae29ab60cbe67426c846445ec0225de843429b007bbf",
+        "request_id": "b1c60907-fb5c-4027-b0ff-8f374c7984fa",
+        "result_sha256": "30dec868798510954f37068130903353b8b85ed3c57ffe8e02500003e928e6c3",
+        "status": "CONFIRMED",
+        "utc": "2026-12-21T01:24:17.164+00:00",
+        "visual": {
+          "commands": 4,
+          "events": [
+            {
+              "kind": "click",
+              "x": 310,
+              "y": 225
+            },
+            {
+              "kind": "type",
+              "text": "Segunda captura"
+            },
+            {
+              "kind": "click",
+              "x": 183,
+              "y": 310
+            }
+          ],
+          "frame_sha256": "e26e273fecf713c1de9e4dd050673a299e6df29c50cc5ec5060794e88d09b7d8",
+          "mode": "dry-run",
+          "model": "fake:faro",
+          "provider": "fake:faro",
+          "revision": "67d375713405aab12cea4bc5eadab121d822af71",
+          "saved": "Segunda captura",
+          "status": "done",
+          "version": "0.3.0"
+        }
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:16.908+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "b1c60907-fb5c-4027-b0ff-8f374c7984fa",
+        "status": "recibida"
+      },
+      "result": "Nota guardada en la pantalla ficticia de Faro.\nSegunda captura",
+      "role": "visual",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Visual: Segunda captura",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:16.908+00:00"
+        },
+        {
+          "id": "freefall",
+          "model": "fake:faro",
+          "motor": "Freefall",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:17.161+00:00"
+        },
+        {
+          "latency_ms": 2.3,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:17.164+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "ollama",
+        "model": "fixture:2",
+        "motor": "Ollama"
+      },
+      "attempt": "b27bafbb-e5e8-4256-81e0-a6484727d926",
+      "id": "57460db4-123a-416b-9463-1e1de6a27263",
+      "input_sha256": "ebf6ac454f49d031e84e0f19d7686fc2a3f7929e0cc03a894c26f903251edb88",
+      "latency_ms": 1.02,
+      "manifest": {
+        "bytes": 521,
+        "limits": {
+          "budget": 10235,
+          "context_bytes": 12000
+        },
+        "nodes": [
+          {
+            "id": "4becae8c-e19d-41a5-b0d9-28199c01fcac",
+            "revision": "v1",
+            "sha256": "c7ceeb29c3eefb51d7b21d8c20a5f31f772ba27749cb2bb0e68b7bdcf3976c41",
+            "source": "Acta Faro",
+            "version": 1
+          },
+          {
+            "id": "62365f07-3eb1-420a-a9f1-d1ff68253ef0",
+            "revision": "v1",
+            "sha256": "dab339197a8210ae170cb92fd102a4d422ea77523343efdca4ac5616a58ba6e1",
+            "source": "Acta Faro",
+            "version": 1
+          }
+        ],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "proof": {
+        "assignment": {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama"
+        },
+        "confirmed_model": "fixture:2",
+        "cost_minor": 0,
+        "effect_key": "mesa:57460db4-123a-416b-9463-1e1de6a27263",
+        "input_sha256": "ebf6ac454f49d031e84e0f19d7686fc2a3f7929e0cc03a894c26f903251edb88",
+        "latency_ms": 1.02,
+        "manifest_sha256": "eb759e23ea73140ebe72e05ad1b5cba7bf7180e92a38a3457a2705837fdc116b",
+        "mode": "laboratorio",
+        "payload_hash": "9124ed4b014318c37076eaf0d54299ba5c5b6fe8d15b35ca7e58f0582e6a97df",
+        "request_id": "57460db4-123a-416b-9463-1e1de6a27263",
+        "result_sha256": "890af54fc0cb631f9452ae9e9bcee46aad7581426bf61081cbd69087e75c3787",
+        "status": "CONFIRMED",
+        "usage": {
+          "eval_count": 10,
+          "prompt_eval_count": 21
+        },
+        "utc": "2026-12-21T01:24:17.160+00:00"
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:16.908+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "57460db4-123a-416b-9463-1e1de6a27263",
+        "status": "recibida"
+      },
+      "result": "Propuesta de laboratorio",
+      "role": "planeacion",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Planear el ensayo",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:16.908+00:00"
+        },
+        {
+          "id": "ollama",
+          "model": "fixture:2",
+          "motor": "Ollama",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:17.158+00:00"
+        },
+        {
+          "latency_ms": 1.02,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:17.160+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "freefall",
+        "model": "fake:faro",
+        "motor": "Freefall"
+      },
+      "attempt": "ba1fdbe8-0dd4-4f01-96d8-d1b7fa4955b5",
+      "id": "4e99dc38-06f0-4b87-aee2-548af3441649",
+      "input_sha256": "0d42315b24d83c8bf9c402e6649591f439b9fe7644eede0fea2817708aa58bb0",
+      "latency_ms": 3.28,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 0,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "baja",
+      "project": "Faro",
+      "proof": {
+        "assignment": {
+          "id": "freefall",
+          "model": "fake:faro",
+          "motor": "Freefall"
+        },
+        "cost_minor": 0,
+        "effect_key": "mesa:4e99dc38-06f0-4b87-aee2-548af3441649",
+        "input_sha256": "0d42315b24d83c8bf9c402e6649591f439b9fe7644eede0fea2817708aa58bb0",
+        "latency_ms": 3.28,
+        "manifest_sha256": "efc2f76b2db0bfea74a403cf2d171d7cea9d73e26c081b82ccbd2065ea94180a",
+        "mode": "laboratorio",
+        "payload_hash": "2454115e987cfc7b66bf2ef0826e514f6f369710f287a88e223ebb7964195f93",
+        "request_id": "4e99dc38-06f0-4b87-aee2-548af3441649",
+        "result_sha256": "859b34699187082562d9ea1ac5216fdf773b9ef8f0e7b9fab1892e3fea6fbfb6",
+        "status": "CONFIRMED",
+        "utc": "2026-12-21T01:24:09.575+00:00",
+        "visual": {
+          "commands": 4,
+          "events": [
+            {
+              "kind": "click",
+              "x": 310,
+              "y": 225
+            },
+            {
+              "kind": "type",
+              "text": "Informe de prueba li"
+            },
+            {
+              "kind": "type",
+              "text": "sto"
+            },
+            {
+              "kind": "click",
+              "x": 183,
+              "y": 310
+            }
+          ],
+          "frame_sha256": "e26e273fecf713c1de9e4dd050673a299e6df29c50cc5ec5060794e88d09b7d8",
+          "mode": "dry-run",
+          "model": "fake:faro",
+          "provider": "fake:faro",
+          "revision": "67d375713405aab12cea4bc5eadab121d822af71",
+          "saved": "Informe de prueba listo",
+          "status": "done",
+          "version": "0.3.0"
+        }
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:09.558+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "4e99dc38-06f0-4b87-aee2-548af3441649",
+        "status": "recibida"
+      },
+      "result": "Nota guardada en la pantalla ficticia de Faro.\nInforme de prueba listo",
+      "role": "visual",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Informe de prueba listo",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:09.558+00:00"
+        },
+        {
+          "id": "freefall",
+          "model": "fake:faro",
+          "motor": "Freefall",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:09.571+00:00"
+        },
+        {
+          "latency_ms": 3.28,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:09.575+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "faro",
+        "model": "reglas:faro",
+        "motor": "Faro"
+      },
+      "attempt": "d9d07709-9af6-4cd3-b983-2181d915d8f4",
+      "id": "22f4066b-c6aa-4bdd-859e-350b010d1016",
+      "input_sha256": "ca68d3c26c6d6223ec6063d932bf6e6810413e8d081ba5654ab037dd32c5144e",
+      "latency_ms": 0.34,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 0,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "normal",
+      "project": "Faro",
+      "proof": {
+        "assignment": {
+          "id": "faro",
+          "model": "reglas:faro",
+          "motor": "Faro"
+        },
+        "cost_minor": 0,
+        "effect_key": "mesa:22f4066b-c6aa-4bdd-859e-350b010d1016",
+        "input_sha256": "ca68d3c26c6d6223ec6063d932bf6e6810413e8d081ba5654ab037dd32c5144e",
+        "latency_ms": 0.34,
+        "manifest_sha256": "efc2f76b2db0bfea74a403cf2d171d7cea9d73e26c081b82ccbd2065ea94180a",
+        "mode": "laboratorio",
+        "payload_hash": "71dfb55d3bda1612a977ce174c7f97bfe01d73de5a71cf47297f4e4535ec38f1",
+        "request_id": "22f4066b-c6aa-4bdd-859e-350b010d1016",
+        "result_sha256": "12e625a5c3d08e9503fa7c34363f7f0d63be3f90a6570542e708803a5b223053",
+        "source_sha256": "278d872fd6fadbce36783467d5e9ef0a7c9d74d30154d25d6fae288fca810a90",
+        "status": "CONFIRMED",
+        "utc": "2026-12-21T01:24:09.570+00:00"
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:09.558+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "22f4066b-c6aa-4bdd-859e-350b010d1016",
+        "status": "recibida"
+      },
+      "result": "Decisiones abiertas\nActa D-02. Quedó pendiente decidir si se archivará el informe en PDF o Markdown.\nActa D-03. La persona responsable todavía no eligió la fecha del ensayo.\n\nDecisión tomada\nActa D-01. Se aprobó usar un catálogo de prueba, sin datos de clientes reales.",
+      "role": "faro",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Revisar las decisiones del caso Faro",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:09.558+00:00"
+        },
+        {
+          "id": "faro",
+          "model": "reglas:faro",
+          "motor": "Faro",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:09.570+00:00"
+        },
+        {
+          "latency_ms": 0.34,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:09.570+00:00"
+        }
+      ]
+    },
+    {
+      "assignment": {
+        "id": "freefall",
+        "model": "fake:faro",
+        "motor": "Freefall"
+      },
+      "attempt": "8c9e45d2-5596-40a9-a3b6-4ac77ff64944",
+      "id": "f03ab6f0-00b0-4bc1-8030-5418125902a5",
+      "input_sha256": "77467a73aed5b6d222da251b9ea8a0e77d89dc518e46b5203ae3e831c4a3c82e",
+      "latency_ms": 6.22,
+      "manifest": {
+        "bytes": 0,
+        "limits": {
+          "budget": 0,
+          "context_bytes": 12000
+        },
+        "nodes": [],
+        "project": "Faro"
+      },
+      "nodes": [],
+      "priority": "alta",
+      "project": "Faro",
+      "proof": {
+        "assignment": {
+          "id": "freefall",
+          "model": "fake:faro",
+          "motor": "Freefall"
+        },
+        "cost_minor": 0,
+        "effect_key": "mesa:f03ab6f0-00b0-4bc1-8030-5418125902a5",
+        "input_sha256": "77467a73aed5b6d222da251b9ea8a0e77d89dc518e46b5203ae3e831c4a3c82e",
+        "latency_ms": 6.22,
+        "manifest_sha256": "efc2f76b2db0bfea74a403cf2d171d7cea9d73e26c081b82ccbd2065ea94180a",
+        "mode": "laboratorio",
+        "payload_hash": "4a21b162f209de478458db228389a9d1ece500c69e2e6a36c5967806bf1f0d33",
+        "request_id": "f03ab6f0-00b0-4bc1-8030-5418125902a5",
+        "result_sha256": "e178314cca7d917d6c5a180ede468c04fc562ea34c626a0966fa1aef9d7eb415",
+        "status": "CONFIRMED",
+        "utc": "2026-12-21T01:24:09.567+00:00",
+        "visual": {
+          "commands": 4,
+          "events": [
+            {
+              "kind": "click",
+              "x": 310,
+              "y": 225
+            },
+            {
+              "kind": "type",
+              "text": "Ensayo de captura 01"
+            },
+            {
+              "kind": "click",
+              "x": 183,
+              "y": 310
+            }
+          ],
+          "frame_sha256": "e26e273fecf713c1de9e4dd050673a299e6df29c50cc5ec5060794e88d09b7d8",
+          "mode": "dry-run",
+          "model": "fake:faro",
+          "provider": "fake:faro",
+          "revision": "67d375713405aab12cea4bc5eadab121d822af71",
+          "saved": "Ensayo de captura 01",
+          "status": "done",
+          "version": "0.3.0"
+        }
+      },
+      "receipt": {
+        "received_at": "2026-12-21T01:24:09.558+00:00",
+        "receiver": "nucleo-lab-local",
+        "request_id": "f03ab6f0-00b0-4bc1-8030-5418125902a5",
+        "status": "recibida"
+      },
+      "result": "Nota guardada en la pantalla ficticia de Faro.\nEnsayo de captura 01",
+      "role": "visual",
+      "status": "terminada",
+      "target": "auto",
+      "text": "Ensayo de captura 01",
+      "trace": [
+        {
+          "status": "recibida",
+          "utc": "2026-12-21T01:24:09.558+00:00"
+        },
+        {
+          "id": "freefall",
+          "model": "fake:faro",
+          "motor": "Freefall",
+          "status": "en_curso",
+          "utc": "2026-12-21T01:24:09.561+00:00"
+        },
+        {
+          "latency_ms": 6.22,
+          "status": "terminada",
+          "utc": "2026-12-21T01:24:09.567+00:00"
+        }
+      ]
+    }
+  ],
+  "version": 2,
+  "queue": [],
+  "problem": "",
+  "storage": "JSON local",
+  "mode": "local"
+}

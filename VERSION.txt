@@ -1,0 +1,7 @@
+Núcleo con Freefall · laboratorio · 20 de diciembre de 2026
+Commit local 08c6c163beed33756c027b3d6c266e39b51d1068
+Rama local lab/freefall
+Importación de base ac1cd105e4b75041b7f29056d880b815c28cdd6d
+Freefall 0.3.0 · 67d375713405aab12cea4bc5eadab121d822af71
+
+Abre LEEME.md para iniciar. El programa ya contiene los cambios del parche.
