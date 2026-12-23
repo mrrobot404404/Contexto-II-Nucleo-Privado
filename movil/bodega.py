@@ -336,6 +336,18 @@ def resolve(m, req):
         f = next((f for f in families if in_family(rows[c], f, families)), "")
         return selected(c, f)
     words = parts(t)
+    lookup_motos = getattr(m, "lookup_motos", None)
+    if lookup_motos is not None:
+        term = " ".join(w for w in words if w not in FILLER)
+        if term and len(term) <= 100:
+            knowledge = lookup_motos(term, p)
+            if knowledge["status"] == "unknown" and words and words[0] == "sprocket":
+                knowledge = lookup_motos("sprocket", p)
+            if knowledge["status"] == "ambiguous":
+                labels = ", ".join(r["label"] for r in knowledge["matches"][:4])
+                return answer(f"{labels}. Dime la pieza exacta o el código.")
+            if knowledge["status"] == "matched" and knowledge["matches"][0]["id"] == "bateria":
+                words = ["bateria"]
     explicit = [
         f
         for f in families

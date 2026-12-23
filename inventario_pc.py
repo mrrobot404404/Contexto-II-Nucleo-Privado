@@ -32,12 +32,26 @@ class Control:
         if catalog_model:
             catalog_model_name(catalog_model)
         self.mesa = Mesa(home)
+        self.mesa.lookup_motos = self.lookup_motos
         self.mesa.catalog_model = catalog_model
         if catalog_runner is not None:
             self.mesa.catalog_runner = catalog_runner
         self.link = Link(self.mesa, ip, relay_port)
 
+    def lookup_motos(self, term, project=""):
+        # The database lives with server data, never in the Android package.
+        # Serialize creation and use an independently scoped connection per call.
+        from conocimiento_motos import Knowledge
+        with self.mesa.lock, Knowledge(self.mesa.root / "conocimiento-motos.sqlite3") as guide:
+            if not getattr(self, "_conocimiento_inicio", False):
+                guide.seed()
+                self._conocimiento_inicio = True
+            return guide.lookup(term, project=project)
+
     def local(self, b):
+        if b["op"] == "conocimientoMotos":
+            # This local PC query deliberately exposes only the shared glossary.
+            return self.lookup_motos(b.get("term"))
         if b["op"] == "pairStart":
             return self.link.start(b["p"], b.get("workspace", False))
         if b["op"] == "suggest":
